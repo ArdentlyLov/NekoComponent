@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">NekoComponent</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+    <string name="placeholder_page">%1$s · Coming soon</string>
+    <string name="design_title">Design system</string>
+    <string name="design_intro">Shared styling for screens and components.</string>
+    <string name="design_card_title">Expandable card</string>
+    <string name="design_card_description">This card uses the shared corner radius and spacing.</string>
+    <string name="design_show_details">Show details</string>
+    <string name="design_hide_details">Hide details</string>
+    <string name="design_card_details">These details expand and fade in, then collapse and fade out using the shared motion settings.</string>
 </resources>

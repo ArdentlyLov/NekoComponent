@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -17,9 +19,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import com.neko.nekocomponent.ui.catalog.DesignSystemScreen
+import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 
 class MainActivity : ComponentActivity() {
@@ -34,58 +37,54 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@PreviewScreenSizes
 @Composable
 fun NekoComponentApp() {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
-            AppDestinations.entries.forEach {
+            AppDestinations.entries.forEach { destination ->
                 item(
                     icon = {
                         Icon(
-                            painterResource(it.icon),
-                            contentDescription = it.label
+                            painter = painterResource(destination.icon),
+                            contentDescription = null,
                         )
                     },
-                    label = { Text(it.label) },
-                    selected = it == currentDestination,
-                    onClick = { currentDestination = it }
+                    label = { Text(stringResource(destination.label)) },
+                    selected = destination == currentDestination,
+                    onClick = { currentDestination = destination },
                 )
             }
-        }
+        },
     ) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
+            val contentModifier = Modifier.padding(innerPadding)
+            when (currentDestination) {
+                AppDestinations.HOME -> DesignSystemScreen(modifier = contentModifier)
+                AppDestinations.FAVORITES, AppDestinations.PROFILE -> Text(
+                    text = stringResource(R.string.placeholder_page, stringResource(currentDestination.label)),
+                    modifier = contentModifier.padding(NekoDesign.spacing.pageInset),
+                    style = NekoDesign.typography.headlineMedium,
+                )
+            }
         }
     }
 }
 
-enum class AppDestinations(
-    val label: String,
-    val icon: Int,
+private enum class AppDestinations(
+    @get:StringRes val label: Int,
+    @get:DrawableRes val icon: Int,
 ) {
-    HOME("Home", R.drawable.ic_home),
-    FAVORITES("Favorites", R.drawable.ic_favorite),
-    PROFILE("Profile", R.drawable.ic_account_box),
+    HOME(R.string.nav_home, R.drawable.ic_home),
+    FAVORITES(R.string.nav_favorites, R.drawable.ic_favorite),
+    PROFILE(R.string.nav_profile, R.drawable.ic_account_box),
 }
 
+@PreviewScreenSizes
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NekoComponentTheme {
-        Greeting("Android")
+private fun NekoComponentAppPreview() {
+    NekoComponentTheme(dynamicColor = false) {
+        NekoComponentApp()
     }
 }

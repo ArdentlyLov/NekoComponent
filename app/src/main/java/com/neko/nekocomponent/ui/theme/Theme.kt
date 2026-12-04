@@ -1,6 +1,5 @@
 package com.neko.nekocomponent.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +52,7 @@ fun NekoComponentTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = NekoShapes,
         content = content
     )
 }
