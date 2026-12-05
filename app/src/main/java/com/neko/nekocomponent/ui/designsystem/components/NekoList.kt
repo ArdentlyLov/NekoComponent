@@ -2,6 +2,7 @@ package com.neko.nekocomponent.ui.designsystem.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -59,38 +60,90 @@ fun NekoListRow(
     }
 }
 
-//@Composable
-//fun NekoListLinkRow(
-//    title: String,
-//    position: SettingRowPosition = SettingRowPosition.Middle,
-//    onClick: () -> Unit,
-//) {
-//    SettingRow(title, Modifier.clickable(onClick = onClick), position) {
-//        Icon(
-//            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-//            contentDescription = null,
-//            tint = NekoDesign.colors.onSurfaceVariant,
-//            modifier = Modifier.size(20.dp),
-//        )
-//    }
-//}
+@Composable
+fun NekoListLinkRow(
+    title: String,
+    onClick: () -> Unit,
+) {
+    NekoListRow(title, Modifier.clickable(onClick = onClick)) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = NekoDesign.colors.onSurfaceVariant,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
 
-//@Composable
-//private fun SettingToggle(
-//    title: String,
-//    checked: Boolean,
-//    position: SettingRowPosition,
-//    onCheckedChange: (Boolean) -> Unit,
-//) {
-//    SettingRow(
-//        title = title,
-//        modifier = Modifier.toggleable(
-//            value = checked,
-//            role = Role.Switch,
-//            onValueChange = onCheckedChange,
-//        ),
-//        position = position,
-//    ) {
-//        Switch(checked = checked, onCheckedChange = null)
-//    }
-//}
+@Composable
+fun NekoListColumn(
+    title: String,
+    subTitle: String,
+    modifier: Modifier = Modifier,
+    trailingContent: @Composable () -> Unit = {},
+) {
+    val inset = NekoDesign.spacing.cardInset
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(modifier)
+            .padding(horizontal = inset)
+            .heightIn(min = 52.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(NekoDesign.spacing.medium),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = NekoDesign.typography.bodyLarge,
+                color = NekoDesign.colors.onSurface,
+            )
+            Text(
+                text = subTitle,
+                style = NekoDesign.typography.bodySmall,
+                color = NekoDesign.colors.onSurface.copy(alpha = 0.65f),
+            )
+        }
+        trailingContent()
+    }
+}
+
+@Composable
+fun NekoListLinkColumn(
+    title: String,
+    subTitle: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    trailingContent: (@Composable () -> Unit)? = null
+) {
+    NekoListColumn(title, subTitle, modifier.clickable(onClick = onClick)) {
+        if (trailingContent != null) {
+            trailingContent()
+        }else{
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = NekoDesign.colors.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+@Composable
+fun NekoListToggle(
+    title: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    NekoListRow(
+        title = title,
+        modifier = Modifier.toggleable(
+            value = checked,
+            role = Role.Switch,
+            onValueChange = onCheckedChange,
+        ),
+    ) {
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}

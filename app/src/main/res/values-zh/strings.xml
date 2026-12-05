@@ -26,4 +26,13 @@
     <string name="setting_search_discovery">搜索发现</string>
     <string name="setting_storage">数据存储</string>
     <string name="setting_about">关于</string>
+
+    <!-- about page -->
+    <string name="nav_about">关于</string>
+    <string name="about_software_info">软件信息</string>
+    <string name="about_software_app_name">NekoMusic</string>
+    <string name="about_software_app_version">0.1</string>
+    <string name="about_software_update">检查更新</string>
+    <string name="about_software_auto_update_switch">自动检查更新</string>
+
 </resources>
