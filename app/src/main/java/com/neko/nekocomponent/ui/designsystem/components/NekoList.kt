@@ -1,0 +1,96 @@
+package com.neko.nekocomponent.ui.designsystem.components
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.neko.nekocomponent.ui.designsystem.NekoDesign
+
+@Composable
+fun NekoListDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(horizontal = NekoDesign.spacing.cardInset),
+        color = NekoDesign.colors.outlineVariant,
+    )
+}
+
+
+@Composable
+fun NekoListRow(
+    title: String,
+    modifier: Modifier,
+    trailingContent: @Composable () -> Unit,
+) {
+    val inset = NekoDesign.spacing.cardInset
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(modifier) // Include the content padding in the touch target and ripple.
+            .padding(
+                start = inset,
+                end = inset,
+            )
+            .heightIn(min = 52.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(NekoDesign.spacing.medium),
+    ) {
+        Text(
+            text = title,
+            modifier = Modifier.weight(1f),
+            style = NekoDesign.typography.bodyLarge,
+            color = NekoDesign.colors.onSurface,
+        )
+        trailingContent()
+    }
+}
+
+//@Composable
+//fun NekoListLinkRow(
+//    title: String,
+//    position: SettingRowPosition = SettingRowPosition.Middle,
+//    onClick: () -> Unit,
+//) {
+//    SettingRow(title, Modifier.clickable(onClick = onClick), position) {
+//        Icon(
+//            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+//            contentDescription = null,
+//            tint = NekoDesign.colors.onSurfaceVariant,
+//            modifier = Modifier.size(20.dp),
+//        )
+//    }
+//}
+
+//@Composable
+//private fun SettingToggle(
+//    title: String,
+//    checked: Boolean,
+//    position: SettingRowPosition,
+//    onCheckedChange: (Boolean) -> Unit,
+//) {
+//    SettingRow(
+//        title = title,
+//        modifier = Modifier.toggleable(
+//            value = checked,
+//            role = Role.Switch,
+//            onValueChange = onCheckedChange,
+//        ),
+//        position = position,
+//    ) {
+//        Switch(checked = checked, onCheckedChange = null)
+//    }
+//}

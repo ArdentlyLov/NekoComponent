@@ -25,7 +25,7 @@ import dev.chrisbanes.haze.materials.HazeMaterials
 
 @OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
-fun ProgressiveHazeTopBar(
+fun NekoProgressiveHazeTopBar(
     hazeState: HazeState,
     isScrolled: Boolean,
     title: String = "",
