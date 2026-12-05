@@ -14,4 +14,16 @@
 
     <!-- setting page -->
     <string name="nav_setting">设置</string>
+    <string name="setting_section_account">账号</string>
+    <string name="setting_section_appearance">外观</string>
+    <string name="setting_section_playback">播放</string>
+    <string name="setting_section_general">通用</string>
+    <string name="setting_account_standard">普通用户</string>
+    <string name="setting_lyrics">歌词显示</string>
+    <string name="setting_interface">用户界面</string>
+    <string name="setting_audio_quality">播放音质</string>
+    <string name="setting_listening_history">记录听歌历史</string>
+    <string name="setting_search_discovery">搜索发现</string>
+    <string name="setting_storage">数据存储</string>
+    <string name="setting_about">关于</string>
 </resources>

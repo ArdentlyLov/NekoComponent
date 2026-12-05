@@ -11,5 +11,17 @@
     <string name="design_show_details">Show details</string>
     <string name="design_hide_details">Hide details</string>
     <string name="design_card_details">These details expand and fade in, then collapse and fade out using the shared motion settings.</string>
-    <string name="nav_setting">Setting</string>
+    <string name="nav_setting">Settings</string>
+    <string name="setting_section_account">Account</string>
+    <string name="setting_section_appearance">Appearance</string>
+    <string name="setting_section_playback">Playback</string>
+    <string name="setting_section_general">General</string>
+    <string name="setting_account_standard">Standard user</string>
+    <string name="setting_lyrics">Lyrics display</string>
+    <string name="setting_interface">User interface</string>
+    <string name="setting_audio_quality">Playback quality</string>
+    <string name="setting_listening_history">Keep listening history</string>
+    <string name="setting_search_discovery">Search discovery</string>
+    <string name="setting_storage">Data storage</string>
+    <string name="setting_about">About</string>
 </resources>

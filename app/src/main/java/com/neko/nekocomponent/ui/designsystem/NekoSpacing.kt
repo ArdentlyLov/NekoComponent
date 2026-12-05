@@ -9,4 +9,5 @@ object NekoSpacing {
 
     val pageInset = large
     val cardInset = medium
+    val smallTitleToCard = 12.dp
 }

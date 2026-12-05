@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeProgressive
 import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
@@ -31,9 +32,9 @@ fun ProgressiveHazeTopBar(
     height: Dp = 120.dp,
     showBackground: Boolean = true,
     modifier: Modifier = Modifier,
+    hazeStyle: HazeStyle = HazeMaterials.regular().copy(blurRadius = 12.dp),
 ) {
     val inPreview = LocalInspectionMode.current
-    val finalBlurRadius = 12
     val animatedAlpha by animateFloatAsState(
         targetValue = if (isScrolled && showBackground) 1f else 0f,
         animationSpec = tween(durationMillis = 300),
@@ -44,9 +45,8 @@ fun ProgressiveHazeTopBar(
     } else {
         Modifier.hazeEffect(
             state = hazeState,
-            style = HazeMaterials.regular()
+            style = hazeStyle
         ) {
-            blurRadius = finalBlurRadius.dp
             progressive = HazeProgressive.verticalGradient(
                 startIntensity = 1f,
                 endIntensity = 0f,

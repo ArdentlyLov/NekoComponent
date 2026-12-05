@@ -1,24 +1,32 @@
 package com.neko.nekocomponent.screens.setting
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SegmentedButtonDefaults.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -28,101 +36,250 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
-import com.neko.nekocomponent.ui.designsystem.NekoDesign.spacing
 import com.neko.nekocomponent.ui.designsystem.components.NekoCard
 import com.neko.nekocomponent.ui.designsystem.components.ProgressiveHazeTopBar
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
+import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeSource
 
 @Composable
 fun SettingScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
-){
+) {
     val spacing = NekoDesign.spacing
+    val colors = NekoDesign.colors
+    val typography = NekoDesign.typography
+    val topInset = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
+    val headerHeight = topInset + 64.dp
     val listState = rememberLazyListState()
-    val isScrolled by remember {
-        derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0 }
+    val isScrolled by remember(listState) {
+        derivedStateOf {
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+        }
     }
+    val showCenteredTitle by remember(listState) {
+        derivedStateOf { listState.firstVisibleItemIndex > 0 }
+    }
+    var searchDiscovery by remember { mutableStateOf(false) }
+    var listeningHistory by remember { mutableStateOf(false) }
 
-    Box(
-        modifier
-    ) {
-        // column content
+    Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
-            modifier
-                .fillMaxSize()
-                .padding(
-                    start = spacing.pageInset,
-                    end = spacing.pageInset,
-                )
-                .hazeSource(hazeState),
+            modifier = Modifier.fillMaxSize().hazeSource(hazeState),
+            state = listState,
+            contentPadding = PaddingValues(
+                start = spacing.pageInset,
+                end = spacing.pageInset,
+                top = headerHeight + spacing.small,
+                bottom = spacing.large,
+            ),
+            verticalArrangement = Arrangement.spacedBy(spacing.large),
         )
         {
-            items(10) {
-                Spacer(modifier.height(80.dp))
+            item(key = "settings_title") {
                 Text(
-                    text = "stringResource(R.string.nav_setting)",
-                    style = NekoDesign.typography.titleMedium,
+                    text = stringResource(R.string.nav_setting),
+                    modifier = Modifier.semantics { heading() },
+                    style = typography.headlineSmall,
+                    color = colors.onBackground,
                 )
-                Text(
-                    text = "stringResource(R.string.nav_setting)",
-                    style = NekoDesign.typography.titleMedium,
-                )
-
-                NekoCard(modifier = Modifier.fillMaxWidth()){
+            }
+            item {
+                SettingSection(title = stringResource(R.string.setting_section_account)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium),
                     ) {
-                        var checked by remember { mutableStateOf(false) }
-                        Text("搜索发现", modifier = Modifier.weight(1f))
-                        Switch(
-                            checked = checked,
-                            onCheckedChange = { checked = it },
-                        )
-                    }
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(colors.primaryContainer),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = "M",
+                                style = typography.titleMedium,
+                                color = colors.onPrimaryContainer,
+                            )
+                        }
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        var checked by remember { mutableStateOf(false) }
-                        Text("搜索发现", modifier = Modifier.weight(1f))
-                        Switch(
-                            checked = checked,
-                            onCheckedChange = { checked = it },
-                        )
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(spacing.small / 2),
+                        ) {
+                            Text(
+                                text = "Misaki",
+                                style = typography.titleMedium,
+                                color = colors.onSurface,
+                            )
+                            Surface(
+                                shape = CircleShape,
+                                color = colors.secondaryContainer,
+                                contentColor = colors.onSecondaryContainer,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.setting_account_standard),
+                                    modifier = Modifier.padding(horizontal = spacing.small, vertical = 2.dp),
+                                    style = typography.labelMedium,
+                                )
+                            }
+                        }
                     }
+                }
+            }
+
+            item {
+                SettingSection(title = stringResource(R.string.setting_section_appearance)) {
+                    SettingLink(stringResource(R.string.setting_lyrics), onClick = { /* todo */ })
+                    SettingDivider()
+                    SettingLink(stringResource(R.string.setting_interface), onClick = { /* todo */ })
+                }
+            }
+
+            item {
+                SettingSection(title = stringResource(R.string.setting_section_playback)) {
+                    SettingLink(stringResource(R.string.setting_audio_quality), onClick = { /* todo */ })
+                    SettingDivider()
+                    SettingToggle(
+                        title = stringResource(R.string.setting_listening_history),
+                        checked = listeningHistory,
+                        onCheckedChange = { listeningHistory = it },
+                    )
+                }
+            }
+
+            item {
+                SettingSection(title = stringResource(R.string.setting_section_general)) {
+                    SettingToggle(
+                        title = stringResource(R.string.setting_search_discovery),
+                        checked = searchDiscovery,
+                        onCheckedChange = { searchDiscovery = it },
+                    )
+                    SettingDivider()
+                    SettingLink(stringResource(R.string.setting_storage), onClick = { /* todo */ })
+                    SettingDivider()
+                    SettingLink(stringResource(R.string.setting_about), onClick = { /* todo */ })
                 }
             }
         }
 
-        // progress blur
         ProgressiveHazeTopBar(
             hazeState = hazeState,
             isScrolled = isScrolled,
-            title = ""
+            height = headerHeight,
+            showBackground = false,
+            hazeStyle = HazeStyle(
+                backgroundColor = colors.background,
+                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                blurRadius = 24.dp,
+            ),
         )
 
-        // setting title
-        Box(
-            modifier
-                .fillMaxSize()
-                .padding(spacing.pageInset)
-        ) {
-            Text(
-                text = stringResource(R.string.nav_setting),
-                style = NekoDesign.typography.titleMedium,
-            )
+        if (showCenteredTitle) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(headerHeight)
+                    .padding(top = topInset),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = stringResource(R.string.nav_setting),
+                    modifier = Modifier.semantics { heading() },
+                    style = typography.titleMedium,
+                    color = colors.onBackground,
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun SettingSection(
+    title: String,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val spacing = NekoDesign.spacing
+    Column(verticalArrangement = Arrangement.spacedBy(spacing.smallTitleToCard)) {
+        Text(
+            text = title,
+            modifier = Modifier.padding(start = spacing.cardInset).semantics { heading() },
+            style = NekoDesign.typography.titleSmall,
+            color = NekoDesign.colors.onSurfaceVariant,
+        )
+        NekoCard(modifier = Modifier.fillMaxWidth()) {
+            Column(content = content)
+        }
+    }
+}
+
+@Composable
+private fun SettingDivider() {
+    HorizontalDivider(color = NekoDesign.colors.outlineVariant)
+}
+
+@Composable
+private fun SettingLink(title: String, onClick: () -> Unit) {
+    SettingRow(title, Modifier.clickable(onClick = onClick)) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = NekoDesign.colors.onSurfaceVariant,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+@Composable
+private fun SettingToggle(
+    title: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    SettingRow(
+        title = title,
+        modifier = Modifier.toggleable(
+            value = checked,
+            role = Role.Switch,
+            onValueChange = onCheckedChange,
+        ),
+    ) {
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+@Composable
+private fun SettingRow(
+    title: String,
+    modifier: Modifier,
+    trailingContent: @Composable () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().then(modifier).heightIn(min = 52.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(NekoDesign.spacing.medium),
+    ) {
+        Text(
+            text = title,
+            modifier = Modifier.weight(1f),
+            style = NekoDesign.typography.bodyLarge,
+            color = NekoDesign.colors.onSurface,
+        )
+        trailingContent()
     }
 }
 
@@ -130,7 +287,7 @@ fun SettingScreen(
 @Composable
 private fun SettingScreenPreview() {
     NekoComponentTheme(dynamicColor = false) {
-        Surface {
+        Surface(color = NekoDesign.colors.background) {
             SettingScreen()
         }
     }
