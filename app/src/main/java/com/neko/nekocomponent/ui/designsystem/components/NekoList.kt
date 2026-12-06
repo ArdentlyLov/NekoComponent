@@ -22,10 +22,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 
+private val listChevronSize = 20.dp
+
 @Composable
-fun NekoListDivider() {
+fun NekoListDivider(alignEndToChevron: Boolean = true) {
+    val inset = NekoDesign.spacing.cardInset
+    // KeyboardArrowRight's tip is at x=16 in a 24-unit viewport.
+    val endInset = if (alignEndToChevron) inset + listChevronSize / 3 else inset
     HorizontalDivider(
-        modifier = Modifier.padding(horizontal = NekoDesign.spacing.extraSmall),
+        modifier = Modifier.padding(start = inset, end = endInset),
         color = NekoDesign.colors.outlineVariant.copy(alpha = 0.4f),
     )
 }
@@ -70,7 +75,7 @@ fun NekoListLinkRow(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
             tint = NekoDesign.colors.onSurfaceVariant,
-            modifier = Modifier.size(20.dp),
+            modifier = Modifier.size(listChevronSize),
         )
     }
 }
@@ -125,7 +130,7 @@ fun NekoListLinkColumn(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
                 tint = NekoDesign.colors.onSurfaceVariant,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(listChevronSize),
             )
         }
     }

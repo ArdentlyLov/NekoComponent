@@ -165,7 +165,7 @@ fun AboutScreen(
                             userImg = ""
                         )
                     }
-                    NekoListDivider()
+                    NekoListDivider(alignEndToChevron = false)
                     NekoCard() {
                         NekoProfileCard(
                             userName = "You",
