@@ -4,8 +4,12 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,11 +29,46 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import kotlin.math.ceil
+
+private val DefaultTitleFadeDistance = 56.dp
+
+/**
+ * Reserves enough real scroll to collapse the title even when the content fits on screen.
+ * Pass [PaddingValues] from the slot to the list and the height modifier to its single content column.
+ */
+@Composable
+internal fun NekoCollapsingTitleLayout(
+    listState: LazyListState,
+    headerHeight: Dp,
+    modifier: Modifier = Modifier,
+    fadeDistance: Dp = DefaultTitleFadeDistance,
+    content: @Composable BoxScope.(titleProgress: Float, contentPadding: PaddingValues, contentHeightModifier: Modifier) -> Unit,
+) {
+    val spacing = NekoDesign.spacing
+    val contentPadding = PaddingValues(
+        start = spacing.pageInset,
+        end = spacing.pageInset,
+        top = headerHeight + spacing.small,
+        bottom = spacing.large,
+    )
+    BoxWithConstraints(modifier = modifier) {
+        val titleProgress = rememberNekoCollapsingTitleProgress(listState, fadeDistance = fadeDistance)
+        val minContentHeight = with(LocalDensity.current) {
+            val fadeDistancePx = ceil(fadeDistance.toPx()).toInt()
+            val verticalPaddingPx = contentPadding.calculateTopPadding().roundToPx() +
+                contentPadding.calculateBottomPadding().roundToPx()
+            (constraints.maxHeight - verticalPaddingPx + fadeDistancePx).coerceAtLeast(0).toDp()
+        }
+
+        content(titleProgress, contentPadding, Modifier.heightIn(min = minContentHeight))
+    }
+}
 
 @Composable
 fun rememberNekoCollapsingTitleProgress(
     listState: LazyListState,
-    fadeDistance: Dp = 56.dp,
+    fadeDistance: Dp = DefaultTitleFadeDistance,
     animationDurationMs: Int = 180,
 ): Float {
     val density = LocalDensity.current
