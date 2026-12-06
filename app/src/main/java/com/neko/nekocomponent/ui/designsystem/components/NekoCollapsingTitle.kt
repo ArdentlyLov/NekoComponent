@@ -3,14 +3,18 @@ package com.neko.nekocomponent.ui.designsystem.components
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -22,13 +26,23 @@ import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import com.neko.nekocomponent.ui.designsystem.NekoDesign.spacing
 import kotlin.math.ceil
 
 private val DefaultTitleFadeDistance = 56.dp
@@ -53,11 +67,12 @@ internal fun NekoCollapsingTitleLayout(
         bottom = spacing.large,
     )
     BoxWithConstraints(modifier = modifier) {
-        val titleProgress = rememberNekoCollapsingTitleProgress(listState, fadeDistance = fadeDistance)
+        val titleProgress =
+            rememberNekoCollapsingTitleProgress(listState, fadeDistance = fadeDistance)
         val minContentHeight = with(LocalDensity.current) {
             val fadeDistancePx = ceil(fadeDistance.toPx()).toInt()
             val verticalPaddingPx = contentPadding.calculateTopPadding().roundToPx() +
-                contentPadding.calculateBottomPadding().roundToPx()
+                    contentPadding.calculateBottomPadding().roundToPx()
             (constraints.maxHeight - verticalPaddingPx + fadeDistancePx).coerceAtLeast(0).toDp()
         }
 
@@ -100,7 +115,11 @@ fun NekoCollapsingTopBarTitle(
     topInset: Dp,
     headerHeight: Dp,
     modifier: Modifier = Modifier,
-){
+    onBackClick: (() -> Unit)? = null,
+    trailingIcon: ImageVector? = null,
+    trailingContentDescription: String? = null,
+    onTrailingClick: (() -> Unit)? = null,
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -108,11 +127,37 @@ fun NekoCollapsingTopBarTitle(
             .padding(top = topInset),
         contentAlignment = Alignment.Center,
     ) {
+
+        if (onBackClick != null) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .padding(start = spacing.pageInset)
+                    .size(48.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(NekoDesign.colors.surfaceVariant)
+                        .clickable(onClick = onBackClick),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        contentDescription = "返回",
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
+        }
+
         Text(
             text = text,
             modifier = Modifier
                 .semantics { heading() }
-                .graphicsLayer{
+                .graphicsLayer {
                     val p = progress
                     alpha = p
                     translationY = (1f - p) * 16.dp.toPx()
@@ -125,6 +170,31 @@ fun NekoCollapsingTopBarTitle(
             style = NekoDesign.typography.titleLarge,
             color = NekoDesign.colors.onBackground,
         )
+
+        if (trailingIcon != null && onTrailingClick != null) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = spacing.pageInset)
+                    .size(48.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(NekoDesign.colors.surfaceVariant)
+                        .clickable(onClick = onTrailingClick),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = trailingIcon,
+                        contentDescription = trailingContentDescription,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -133,7 +203,7 @@ fun NekoCollapsingLargeTitle(
     text: String,
     progress: Float,
     modifier: Modifier = Modifier,
-){
+) {
     Text(
         text = text,
         modifier = modifier

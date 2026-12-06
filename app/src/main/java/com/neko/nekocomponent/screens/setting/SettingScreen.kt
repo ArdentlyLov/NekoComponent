@@ -46,6 +46,7 @@ import dev.chrisbanes.haze.hazeSource
 fun SettingScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
+    onAboutClick: () -> Unit = {}
 ) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
@@ -134,7 +135,7 @@ fun SettingScreen(
                         NekoListDivider()
                         NekoListLinkRow(
                             title = stringResource(R.string.setting_about),
-                            onClick = { /* todo */ },
+                            onClick = onAboutClick,
                         )
                     }
 
