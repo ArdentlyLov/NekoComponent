@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 
@@ -31,7 +32,8 @@ fun NekoListDivider(alignEndToChevron: Boolean = true) {
     val endInset = if (alignEndToChevron) inset + listChevronSize / 3 else inset
     HorizontalDivider(
         modifier = Modifier.padding(start = inset, end = endInset),
-        color = NekoDesign.colors.outlineVariant.copy(alpha = 0.4f),
+        thickness = Dp.Hairline,
+        color = NekoDesign.colors.outlineVariant.copy(alpha = 0.2f),
     )
 }
 
