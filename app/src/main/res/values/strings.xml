@@ -30,4 +30,6 @@
     <string name="about_software_update">Update</string>
     <string name="about_software_app_version">0.1</string>
     <string name="about_software_auto_update_switch">Auto update</string>
+    <string name="about_software_developer">Developer</string>
+    <string name="about_software_auther">Misaki</string>
 </resources>

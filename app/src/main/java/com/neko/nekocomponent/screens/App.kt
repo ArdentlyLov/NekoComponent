@@ -16,6 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.screens.about.AboutScreen
 import com.neko.nekocomponent.screens.setting.SettingScreen
 import com.neko.nekocomponent.ui.catalog.DesignSystemScreen
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
@@ -52,6 +53,8 @@ fun App() {
             )
 
             AppDestinations.SETTING -> SettingScreen(modifier = Modifier)
+
+            AppDestinations.ABOUT -> AboutScreen(modifier = Modifier)
         }
     }
 }
@@ -64,6 +67,7 @@ private enum class AppDestinations(
     HOME(R.string.nav_home, R.drawable.ic_home),
     FAVORITES(R.string.nav_favorites, R.drawable.ic_favorite),
     PROFILE(R.string.nav_profile, R.drawable.ic_account_box),
+    ABOUT(R.string.nav_profile, R.drawable.ic_account_box),
 }
 
 @PreviewScreenSizes

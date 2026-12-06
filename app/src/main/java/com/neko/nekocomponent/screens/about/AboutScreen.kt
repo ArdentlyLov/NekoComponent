@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
@@ -45,12 +46,17 @@ import androidx.compose.ui.unit.sp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCard
+import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
+import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoListDivider
 import com.neko.nekocomponent.ui.designsystem.components.NekoListLinkColumn
 import com.neko.nekocomponent.ui.designsystem.components.NekoListLinkRow
+import com.neko.nekocomponent.ui.designsystem.components.NekoListRow
 import com.neko.nekocomponent.ui.designsystem.components.NekoListToggle
+import com.neko.nekocomponent.ui.designsystem.components.NekoProfileCard
 import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
 import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
+import com.neko.nekocomponent.ui.designsystem.components.rememberNekoCollapsingTitleProgress
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -69,6 +75,8 @@ fun AboutScreen(
     val typography = NekoDesign.typography
 
     val listState = rememberLazyListState()
+    val titleProgress = rememberNekoCollapsingTitleProgress(listState)
+
     val isScrolled by remember(listState) {
         derivedStateOf {
             listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
@@ -95,23 +103,23 @@ fun AboutScreen(
             verticalArrangement = Arrangement.spacedBy(spacing.large),
         ) {
             item(key = "about_title") {
-                Text(
+                NekoCollapsingLargeTitle(
                     text = stringResource(R.string.nav_about),
-                    modifier = Modifier.semantics { heading() },
-                    style = typography.headlineSmall,
-                    color = colors.onBackground,
+                    progress = titleProgress
                 )
             }
 
             item {
                 NekoCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(vertical = spacing.large, horizontal = spacing.pageInset),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp),
+                    contentPadding = PaddingValues(horizontal = spacing.pageInset),
                 ) {
                     Column(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxSize(),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(spacing.medium),
+                        verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
                             text = stringResource(R.string.about_software_app_name),
@@ -145,6 +153,28 @@ fun AboutScreen(
                     )
                 }
             }
+
+            items(3) {
+                NekoSectionCard(
+                    title = stringResource(R.string.about_software_developer),
+                ) {
+                    NekoCard() {
+                        NekoProfileCard(
+                            userName = "Misaki",
+                            subTitleName = "Main Developer",
+                            userImg = ""
+                        )
+                    }
+                    NekoListDivider()
+                    NekoCard() {
+                        NekoProfileCard(
+                            userName = "You",
+                            subTitleName = "and You",
+                            userImg = ""
+                        )
+                    }
+                }
+            }
         }
 
         NekoProgressiveHazeTopBar(
@@ -159,22 +189,12 @@ fun AboutScreen(
             ),
         )
 
-        if (showCenteredTitle) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(headerHeight)
-                    .padding(top = topInset),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(R.string.nav_about),
-                    modifier = Modifier.semantics { heading() },
-                    style = typography.titleMedium,
-                    color = colors.onBackground,
-                )
-            }
-        }
+        NekoCollapsingTopBarTitle(
+            text = stringResource(R.string.nav_about),
+            progress = titleProgress,
+            topInset = topInset,
+            headerHeight = headerHeight,
+        )
     }
 }
 

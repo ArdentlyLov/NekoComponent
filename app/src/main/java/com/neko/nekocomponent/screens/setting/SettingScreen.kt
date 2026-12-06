@@ -47,6 +47,7 @@ import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTit
 import com.neko.nekocomponent.ui.designsystem.components.NekoListDivider
 import com.neko.nekocomponent.ui.designsystem.components.NekoListLinkRow
 import com.neko.nekocomponent.ui.designsystem.components.NekoListToggle
+import com.neko.nekocomponent.ui.designsystem.components.NekoProfileCard
 import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
 import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
 import com.neko.nekocomponent.ui.designsystem.components.rememberNekoCollapsingTitleProgress
@@ -104,50 +105,11 @@ fun SettingScreen(
                     title = stringResource(R.string.setting_section_account),
                     contentPadding = PaddingValues(spacing.cardInset),
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(spacing.medium),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .background(colors.primaryContainer),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                text = "M",
-                                style = typography.titleMedium,
-                                color = colors.onPrimaryContainer,
-                            )
-                        }
-
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(spacing.small / 2),
-                        ) {
-                            Text(
-                                text = "Misaki",
-                                style = typography.titleMedium,
-                                color = colors.onSurface,
-                            )
-                            Surface(
-                                shape = CircleShape,
-                                color = colors.secondaryContainer,
-                                contentColor = colors.onSecondaryContainer,
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.setting_account_standard),
-                                    modifier = Modifier.padding(
-                                        horizontal = spacing.small,
-                                        vertical = 2.dp
-                                    ),
-                                    style = typography.labelMedium,
-                                )
-                            }
-                        }
-                    }
+                    NekoProfileCard(
+                        userName = "Misaki",
+                        subTitleName = stringResource(R.string.setting_account_standard),
+                        userImg = ""
+                    )
                 }
             }
 

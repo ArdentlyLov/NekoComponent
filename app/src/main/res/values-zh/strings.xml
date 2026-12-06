@@ -34,5 +34,7 @@
     <string name="about_software_app_version">0.1</string>
     <string name="about_software_update">检查更新</string>
     <string name="about_software_auto_update_switch">自动检查更新</string>
+    <string name="about_software_developer">开发者</string>
+    <string name="about_software_auther">Misaki</string>
 
 </resources>

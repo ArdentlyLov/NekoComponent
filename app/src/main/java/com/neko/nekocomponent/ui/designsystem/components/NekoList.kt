@@ -25,8 +25,8 @@ import com.neko.nekocomponent.ui.designsystem.NekoDesign
 @Composable
 fun NekoListDivider() {
     HorizontalDivider(
-        modifier = Modifier.padding(horizontal = NekoDesign.spacing.cardInset),
-        color = NekoDesign.colors.outlineVariant,
+        modifier = Modifier.padding(horizontal = NekoDesign.spacing.extraSmall),
+        color = NekoDesign.colors.outlineVariant.copy(alpha = 0.4f),
     )
 }
 
