@@ -30,7 +30,6 @@ fun NekoListDivider() {
     )
 }
 
-
 @Composable
 fun NekoListRow(
     title: String,
@@ -65,6 +64,7 @@ fun NekoListLinkRow(
     title: String,
     onClick: () -> Unit,
 ) {
+    // a have arrow icon button
     NekoListRow(title, Modifier.clickable(onClick = onClick)) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -116,6 +116,7 @@ fun NekoListLinkColumn(
     modifier: Modifier = Modifier,
     trailingContent: (@Composable () -> Unit)? = null
 ) {
+    // a not have arrow icon button, and have sub title
     NekoListColumn(title, subTitle, modifier.clickable(onClick = onClick)) {
         if (trailingContent != null) {
             trailingContent()

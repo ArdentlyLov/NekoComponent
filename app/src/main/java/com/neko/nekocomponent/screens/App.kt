@@ -23,7 +23,7 @@ import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 
 @Composable
 fun App() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
+    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.SETTING) }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
@@ -60,10 +60,10 @@ private enum class AppDestinations(
     @get:StringRes val label: Int,
     @get:DrawableRes val icon: Int,
 ) {
+    SETTING(R.string.nav_setting, R.drawable.ic_home),
     HOME(R.string.nav_home, R.drawable.ic_home),
     FAVORITES(R.string.nav_favorites, R.drawable.ic_favorite),
     PROFILE(R.string.nav_profile, R.drawable.ic_account_box),
-    SETTING(R.string.nav_setting, R.drawable.ic_home)
 }
 
 @PreviewScreenSizes
