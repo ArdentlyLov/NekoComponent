@@ -142,7 +142,7 @@ fun SettingScreen(
                 }
             }
 
-            items(3) {
+            item {
                 NekoSectionCard(title = stringResource(R.string.setting_section_general)) {
                     NekoListToggle(
                         title = stringResource(R.string.setting_search_discovery),

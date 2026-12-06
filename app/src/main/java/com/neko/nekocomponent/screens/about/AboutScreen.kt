@@ -154,7 +154,7 @@ fun AboutScreen(
                 }
             }
 
-            items(3) {
+            item {
                 NekoSectionCard(
                     title = stringResource(R.string.about_software_developer),
                 ) {
