@@ -1,0 +1,113 @@
+package com.neko.nekocomponent.ui.designsystem.components
+
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.neko.nekocomponent.R
+import com.neko.nekocomponent.ui.designsystem.NekoDesign
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+
+@Composable
+fun rememberNekoCollapsingTitleProgress(
+    listState: LazyListState,
+    fadeDistance: Dp = 56.dp,
+    animationDurationMs: Int = 180,
+): Float {
+    val density = LocalDensity.current
+    val fadeDistancePx = with(density) { fadeDistance.toPx() }
+
+    val rawProgress by remember(listState, fadeDistancePx) {
+        derivedStateOf {
+            if (listState.firstVisibleItemIndex > 0) {
+                1f
+            } else {
+                (listState.firstVisibleItemScrollOffset / fadeDistancePx)
+                    .coerceIn(0f, 1f)
+            }
+        }
+    }
+
+    val progress by animateFloatAsState(
+        targetValue = rawProgress,
+        animationSpec = tween(durationMillis = animationDurationMs, easing = LinearEasing),
+        label = "NekoCollapsingTitleProgress",
+    )
+    return progress
+}
+
+@Composable
+fun NekoCollapsingTopBarTitle(
+    text: String,
+    progress: Float,
+    topInset: Dp,
+    headerHeight: Dp,
+    modifier: Modifier = Modifier,
+){
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(headerHeight)
+            .padding(top = topInset),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier
+                .semantics { heading() }
+                .graphicsLayer{
+                    val p = progress
+                    alpha = p
+                    translationY = (1f - p) * 16.dp.toPx()
+                    val s = 0.92f + 0.08f * p
+                    scaleX = s
+                    scaleY = s
+                    cameraDistance = 16f * density
+                }
+                .blur(radius = ((1f - progress) * 8).dp),
+            style = NekoDesign.typography.titleLarge,
+            color = NekoDesign.colors.onBackground,
+        )
+    }
+}
+
+@Composable
+fun NekoCollapsingLargeTitle(
+    text: String,
+    progress: Float,
+    modifier: Modifier = Modifier,
+){
+    Text(
+        text = text,
+        modifier = modifier
+            .semantics { heading() }
+            .graphicsLayer {
+                val p = progress
+                alpha = 1f - p
+                translationY = -p * 16.dp.toPx()
+                val s = 1f - 0.08f * p
+                scaleX = s
+                scaleY = s
+            },
+        style = NekoDesign.typography.headlineSmall,
+        color = NekoDesign.colors.onBackground,
+    )
+}
