@@ -108,7 +108,7 @@ internal fun Modifier.clipSlidingPageToDisplayCorners(
         // Only the leading edge of the incoming page meets the backdrop (left in LTR).
         val leftEdge = layoutDirection == LayoutDirection.Ltr
         val path = Path().apply {
-            addMiuixSquircleRect(
+            addNekoSquircleRect(
                 width = size.width,
                 height = size.height,
                 topLeft = if (leftEdge) corners.topLeft else 0f,
