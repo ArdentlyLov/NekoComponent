@@ -32,7 +32,7 @@ fun NekoListDivider(alignEndToChevron: Boolean = true) {
     val endInset = if (alignEndToChevron) inset + listChevronSize / 3 else inset
     HorizontalDivider(
         modifier = Modifier.padding(start = inset, end = endInset),
-        thickness = Dp.Hairline,
+//        thickness = Dp.Hairline,
         color = NekoDesign.colors.outlineVariant.copy(alpha = 0.2f),
     )
 }

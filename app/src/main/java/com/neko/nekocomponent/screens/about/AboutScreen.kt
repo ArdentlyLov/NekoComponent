@@ -56,7 +56,8 @@ fun AboutScreen(
 ) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
-    val topInset = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
+    val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
+    val topInset = safeDrawing.calculateTopPadding()
     val headerHeight = topInset + 64.dp
     val typography = NekoDesign.typography
 
@@ -73,6 +74,7 @@ fun AboutScreen(
     NekoCollapsingTitleLayout(
         listState = listState,
         headerHeight = headerHeight,
+        bottomInset = safeDrawing.calculateBottomPadding(),
         modifier = modifier
             .fillMaxSize()
             .clipToBounds()

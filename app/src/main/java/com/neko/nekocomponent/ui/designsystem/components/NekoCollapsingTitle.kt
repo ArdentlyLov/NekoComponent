@@ -57,6 +57,7 @@ internal fun NekoCollapsingTitleLayout(
     headerHeight: Dp,
     modifier: Modifier = Modifier,
     fadeDistance: Dp = DefaultTitleFadeDistance,
+    bottomInset: Dp = 0.dp,
     content: @Composable BoxScope.(titleProgress: Float, contentPadding: PaddingValues, contentHeightModifier: Modifier) -> Unit,
 ) {
     val spacing = NekoDesign.spacing
@@ -64,7 +65,7 @@ internal fun NekoCollapsingTitleLayout(
         start = spacing.pageInset,
         end = spacing.pageInset,
         top = headerHeight + spacing.small,
-        bottom = spacing.large,
+        bottom = spacing.large + bottomInset,
     )
     BoxWithConstraints(modifier = modifier) {
         val titleProgress =
