@@ -32,4 +32,12 @@
     <string name="about_software_auto_update_switch">Auto update</string>
     <string name="about_software_developer">Developer</string>
     <string name="about_software_auther">Misaki</string>
+
+    <!-- data storage page -->
+    <string name="data_storage_usage_example">Storage usage (example)</string>
+    <string name="data_storage_downloaded_music">Downloaded music</string>
+    <string name="data_storage_app_cache">App cache</string>
+    <string name="data_storage_cache_management">Cache management</string>
+    <string name="data_storage_clear_cache">Clear cache</string>
+    <string name="data_storage_clear_cache_unavailable">Not available yet</string>
 </resources>

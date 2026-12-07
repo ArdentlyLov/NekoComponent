@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.navigation.SettingsDestination
+import com.neko.nekocomponent.navigation.SettingsNavigation
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
@@ -43,10 +45,10 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeSource
 
 @Composable
-fun SettingScreen(
+internal fun SettingScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
-    onAboutClick: () -> Unit = {}
+    onNavigate: (SettingsDestination) -> Unit = {},
 ) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
@@ -131,11 +133,12 @@ fun SettingScreen(
                         NekoListDivider()
                         NekoListLinkRow(
                             stringResource(R.string.setting_storage),
-                            onClick = { /* todo */ })
+                            onClick = { onNavigate(SettingsDestination.DATASTORAGE)}
+                        )
                         NekoListDivider()
                         NekoListLinkRow(
                             title = stringResource(R.string.setting_about),
-                            onClick = onAboutClick,
+                            onClick = { onNavigate(SettingsDestination.ABOUT) },
                         )
                     }
 

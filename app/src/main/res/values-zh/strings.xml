@@ -37,4 +37,11 @@
     <string name="about_software_developer">开发者</string>
     <string name="about_software_auther">Misaki</string>
 
+    <!-- data storage page -->
+    <string name="data_storage_usage_example">存储用量（示例）</string>
+    <string name="data_storage_downloaded_music">已下载音乐</string>
+    <string name="data_storage_app_cache">应用缓存</string>
+    <string name="data_storage_cache_management">缓存管理</string>
+    <string name="data_storage_clear_cache">清理缓存</string>
+    <string name="data_storage_clear_cache_unavailable">暂不支持清理缓存</string>
 </resources>
