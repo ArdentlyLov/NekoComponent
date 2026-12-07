@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -163,6 +165,35 @@ fun NekoListLinkColumn(
                 tint = NekoDesign.colors.onSurfaceVariant,
                 modifier = Modifier.size(listChevronSize),
             )
+        }
+    }
+}
+
+@Composable
+internal fun NekoListOption(
+    title: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    subTitle: String? = null,
+) {
+    // The row handles the click and accessibility state; the radio button is just the indicator.
+    val modifier = Modifier.selectable(
+        selected = selected,
+        role = Role.RadioButton,
+        onClick = onClick,
+    )
+
+    if (subTitle == null) {
+        NekoListRow(title = title, modifier = modifier) {
+            RadioButton(selected = selected, onClick = null)
+        }
+    } else {
+        NekoListColumn(
+            title = title,
+            subTitle = subTitle,
+            modifier = modifier.padding(vertical = NekoDesign.spacing.small),
+        ) {
+            RadioButton(selected = selected, onClick = null)
         }
     }
 }

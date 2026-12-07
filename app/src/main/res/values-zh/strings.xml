@@ -27,6 +27,35 @@
     <string name="setting_storage">数据存储</string>
     <string name="setting_about">关于</string>
 
+    <!-- lyrics display page -->
+    <string name="lyrics_preview">歌词预览</string>
+    <string name="lyrics_preview_previous">晚风穿过安静的街</string>
+    <string name="lyrics_preview_current">我们沿着月光走</string>
+    <string name="lyrics_preview_next">等夜色慢慢亮起来</string>
+    <string name="lyrics_alignment">对齐方式（仅预览）</string>
+    <string name="lyrics_align_center">居中</string>
+    <string name="lyrics_align_start">靠左</string>
+
+    <!-- user interface page -->
+    <string name="user_interface_preview">外观预览</string>
+    <string name="user_interface_sample_label">正在播放</string>
+    <string name="user_interface_sample_song">月光之下</string>
+    <string name="user_interface_theme">主题模式（仅预览）</string>
+    <string name="user_interface_theme_system">跟随系统</string>
+    <string name="user_interface_theme_light">浅色</string>
+    <string name="user_interface_theme_dark">深色</string>
+
+    <!-- playback quality page -->
+    <string name="audio_quality_preview_note">仅供界面预览，不会更改播放音质。</string>
+    <string name="audio_quality_wifi">Wi-Fi 播放</string>
+    <string name="audio_quality_mobile">移动网络播放</string>
+    <string name="audio_quality_standard">标准</string>
+    <string name="audio_quality_standard_description">节省流量，适合日常收听</string>
+    <string name="audio_quality_high">高音质</string>
+    <string name="audio_quality_high_description">保留更多声音细节</string>
+    <string name="audio_quality_lossless">无损</string>
+    <string name="audio_quality_lossless_description">保留原始音质，流量消耗最高</string>
+
     <!-- about page -->
     <string name="nav_about">关于</string>
     <string name="about_software_info">软件信息</string>

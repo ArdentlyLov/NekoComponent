@@ -29,7 +29,6 @@ import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitl
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoListDivider
-import com.neko.nekocomponent.ui.designsystem.components.NekoListLinkRow
 import com.neko.nekocomponent.ui.designsystem.components.NekoListToggle
 import com.neko.nekocomponent.ui.designsystem.components.NekoNavigationLinkRow
 import com.neko.nekocomponent.ui.designsystem.components.NekoProfileCard
@@ -95,21 +94,21 @@ internal fun SettingScreen(
                     }
 
                     NekoSectionCard(title = stringResource(R.string.setting_section_appearance)) {
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             title = stringResource(R.string.setting_lyrics),
-                            onClick = { /* todo */ },
+                            onClick = { onNavigate(SettingsDestination.LYRICS) },
                         )
                         NekoListDivider()
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             title = stringResource(R.string.setting_interface),
-                            onClick = { /* todo */ },
+                            onClick = { onNavigate(SettingsDestination.USER_INTERFACE) },
                         )
                     }
 
                     NekoSectionCard(title = stringResource(R.string.setting_section_playback)) {
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             title = stringResource(R.string.setting_audio_quality),
-                            onClick = { /* todo */ },
+                            onClick = { onNavigate(SettingsDestination.AUDIO_QUALITY) },
                         )
                         NekoListDivider()
                         NekoListToggle(

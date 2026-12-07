@@ -24,6 +24,36 @@
     <string name="setting_search_discovery">Search discovery</string>
     <string name="setting_storage">Data storage</string>
     <string name="setting_about">About</string>
+
+    <!-- lyrics display page -->
+    <string name="lyrics_preview">Lyrics preview</string>
+    <string name="lyrics_preview_previous">A breeze slips down the street</string>
+    <string name="lyrics_preview_current">We follow the moonlight</string>
+    <string name="lyrics_preview_next">Until the city starts to glow</string>
+    <string name="lyrics_alignment">Alignment (preview only)</string>
+    <string name="lyrics_align_center">Centered</string>
+    <string name="lyrics_align_start">Align to start</string>
+
+    <!-- user interface page -->
+    <string name="user_interface_preview">Appearance preview</string>
+    <string name="user_interface_sample_label">Now playing</string>
+    <string name="user_interface_sample_song">Under the Moonlight</string>
+    <string name="user_interface_theme">Theme (preview only)</string>
+    <string name="user_interface_theme_system">Follow system</string>
+    <string name="user_interface_theme_light">Light</string>
+    <string name="user_interface_theme_dark">Dark</string>
+
+    <!-- playback quality page -->
+    <string name="audio_quality_preview_note">Preview only. These choices do not change playback.</string>
+    <string name="audio_quality_wifi">Play over Wi-Fi</string>
+    <string name="audio_quality_mobile">Play over mobile data</string>
+    <string name="audio_quality_standard">Standard</string>
+    <string name="audio_quality_standard_description">Uses less data</string>
+    <string name="audio_quality_high">High</string>
+    <string name="audio_quality_high_description">Retains more audio detail</string>
+    <string name="audio_quality_lossless">Lossless</string>
+    <string name="audio_quality_lossless_description">Preserves the original audio and uses the most data</string>
+
     <string name="nav_about">About</string>
     <string name="about_software_app_name">NekoMusic</string>
     <string name="about_software_info">Software Info</string>
