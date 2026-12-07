@@ -28,6 +28,8 @@ internal fun SettingsNavigation(
 
     SlideOverPageTransition(
         detail = destination,
+        preload = SettingsDestination.ABOUT,
+        onSwipeBack = onBack,
         rootContent = {
             stateHolder.SaveableStateProvider("main") {
                 mainContent { if (destination == null) destination = it }

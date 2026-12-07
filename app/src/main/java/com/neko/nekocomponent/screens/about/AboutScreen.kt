@@ -84,7 +84,7 @@ fun AboutScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .hazeSource(hazeState)
+                .then(if (isScrolled) Modifier.hazeSource(hazeState) else Modifier)
                 .graphicsLayer { translationY = overscroll.translationY },
             state = listState,
             overscrollEffect = null,
@@ -161,17 +161,20 @@ fun AboutScreen(
             }
         }
 
-        NekoProgressiveHazeTopBar(
-            hazeState = hazeState,
-            isScrolled = isScrolled,
-            height = headerHeight,
-            showBackground = false,
-            hazeStyle = HazeStyle(
-                backgroundColor = colors.background,
-                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
-                blurRadius = 24.dp,
-            ),
-        )
+        // Nothing passes under the top bar at rest, so only capture and blur when scrolled.
+        if (isScrolled) {
+            NekoProgressiveHazeTopBar(
+                hazeState = hazeState,
+                isScrolled = true,
+                height = headerHeight,
+                showBackground = false,
+                hazeStyle = HazeStyle(
+                    backgroundColor = colors.background,
+                    tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                    blurRadius = 24.dp,
+                ),
+            )
+        }
 
         NekoCollapsingTopBarTitle(
             text = stringResource(R.string.nav_about),

@@ -1,47 +1,40 @@
 package com.neko.nekocomponent.ui.designsystem.components
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import com.neko.nekocomponent.R
-import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.blur
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.NekoDesign.spacing
 import kotlin.math.ceil
 
@@ -58,7 +51,7 @@ internal fun NekoCollapsingTitleLayout(
     modifier: Modifier = Modifier,
     fadeDistance: Dp = DefaultTitleFadeDistance,
     bottomInset: Dp = 0.dp,
-    content: @Composable BoxScope.(titleProgress: Float, contentPadding: PaddingValues, contentHeightModifier: Modifier) -> Unit,
+    content: @Composable BoxScope.(titleProgress: State<Float>, contentPadding: PaddingValues, contentHeightModifier: Modifier) -> Unit,
 ) {
     val spacing = NekoDesign.spacing
     val contentPadding = PaddingValues(
@@ -82,15 +75,14 @@ internal fun NekoCollapsingTitleLayout(
 }
 
 @Composable
-fun rememberNekoCollapsingTitleProgress(
+private fun rememberNekoCollapsingTitleProgress(
     listState: LazyListState,
-    fadeDistance: Dp = DefaultTitleFadeDistance,
-    animationDurationMs: Int = 180,
-): Float {
-    val density = LocalDensity.current
-    val fadeDistancePx = with(density) { fadeDistance.toPx() }
+    fadeDistance: Dp,
+): State<Float> {
+    val fadeDistancePx = with(LocalDensity.current) { fadeDistance.toPx().coerceAtLeast(1f) }
 
-    val rawProgress by remember(listState, fadeDistancePx) {
+    // Return the state itself so only the title layers observe the per-frame scroll offset.
+    return remember(listState, fadeDistancePx) {
         derivedStateOf {
             if (listState.firstVisibleItemIndex > 0) {
                 1f
@@ -100,29 +92,23 @@ fun rememberNekoCollapsingTitleProgress(
             }
         }
     }
-
-    val progress by animateFloatAsState(
-        targetValue = rawProgress,
-        animationSpec = tween(durationMillis = animationDurationMs, easing = LinearEasing),
-        label = "NekoCollapsingTitleProgress",
-    )
-    return progress
 }
 
 @Composable
 fun NekoCollapsingTopBarTitle(
     text: String,
-    progress: Float,
+    progress: State<Float>,
     topInset: Dp,
     headerHeight: Dp,
     modifier: Modifier = Modifier,
     onBackClick: (() -> Unit)? = null,
     trailingIcon: ImageVector? = null,
     trailingContentDescription: String? = null,
+    maxTitleBlurRadius: Dp = 0.dp,
     onTrailingClick: (() -> Unit)? = null,
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(headerHeight)
             .padding(top = topInset),
@@ -149,6 +135,7 @@ fun NekoCollapsingTopBarTitle(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                         contentDescription = "返回",
                         modifier = Modifier.size(24.dp),
+                        tint = NekoDesign.colors.onSurfaceVariant,
                     )
                 }
             }
@@ -159,15 +146,19 @@ fun NekoCollapsingTopBarTitle(
             modifier = Modifier
                 .semantics { heading() }
                 .graphicsLayer {
-                    val p = progress
+                    val p = progress.value
                     alpha = p
                     translationY = (1f - p) * 16.dp.toPx()
                     val s = 0.92f + 0.08f * p
                     scaleX = s
                     scaleY = s
-                    cameraDistance = 16f * density
-                }
-                .blur(radius = ((1f - progress) * 8).dp),
+
+                    if (maxTitleBlurRadius > 0.dp && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        val radius = (1f - p) * maxTitleBlurRadius.toPx()
+                        clip = p > 0f && radius > 0f
+                        renderEffect = if (clip) BlurEffect(radius, radius, TileMode.Clamp) else null
+                    }
+                },
             style = NekoDesign.typography.titleLarge,
             color = NekoDesign.colors.onBackground,
         )
@@ -202,7 +193,7 @@ fun NekoCollapsingTopBarTitle(
 @Composable
 fun NekoCollapsingLargeTitle(
     text: String,
-    progress: Float,
+    progress: State<Float>,
     modifier: Modifier = Modifier,
 ) {
     Text(
@@ -210,7 +201,7 @@ fun NekoCollapsingLargeTitle(
         modifier = modifier
             .semantics { heading() }
             .graphicsLayer {
-                val p = progress
+                val p = progress.value
                 alpha = 1f - p
                 translationY = -p * 16.dp.toPx()
                 val s = 1f - 0.08f * p

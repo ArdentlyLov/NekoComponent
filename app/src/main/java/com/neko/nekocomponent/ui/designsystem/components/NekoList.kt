@@ -1,6 +1,8 @@
 package com.neko.nekocomponent.ui.designsystem.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,8 +18,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -71,8 +75,33 @@ fun NekoListLinkRow(
     title: String,
     onClick: () -> Unit,
 ) {
-    // a have arrow icon button
-    NekoListRow(title, Modifier.clickable(onClick = onClick)) {
+    NekoListLinkRow(title, Modifier.clickable(onClick = onClick))
+}
+
+@Composable
+internal fun NekoNavigationLinkRow(
+    title: String,
+    onClick: () -> Unit,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed = interactionSource.collectIsPressedAsState()
+    val pressedColor = NekoDesign.colors.onSurface.copy(alpha = 0.10f)
+
+    // Navigation already animates on release; keep press feedback to a single rectangle.
+    NekoListLinkRow(
+        title,
+        Modifier
+            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
+            .drawWithContent {
+                drawContent()
+                if (pressed.value) drawRect(pressedColor)
+            },
+    )
+}
+
+@Composable
+private fun NekoListLinkRow(title: String, modifier: Modifier) {
+    NekoListRow(title, modifier) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
