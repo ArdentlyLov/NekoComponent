@@ -27,7 +27,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -36,7 +35,7 @@ import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.NekoDesign.spacing
 import com.neko.nekocomponent.ui.glass.NekoGlassBackdrop
-import com.neko.nekocomponent.ui.glass.nekoGlass
+import com.neko.nekocomponent.ui.glass.NekoGlassRoundButton
 import kotlin.math.ceil
 
 private val DefaultTitleFadeDistance = 56.dp
@@ -124,18 +123,14 @@ fun NekoCollapsingTopBarTitle(
                     .size(48.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .nekoGlass(backdrop = backButtonBackdrop)
-                        .clickable(role = Role.Button, onClick = onBackClick),
-                    contentAlignment = Alignment.Center,
+                NekoGlassRoundButton(
+                    backdrop = backButtonBackdrop,
+                    onClick = onBackClick,
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                         contentDescription = "返回",
                         modifier = Modifier.size(24.dp),
-                        tint = NekoDesign.colors.onSurfaceVariant,
                     )
                 }
             }

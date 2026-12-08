@@ -41,10 +41,6 @@ dependencies {
     implementation("dev.chrisbanes.haze:haze:1.7.2")
     implementation("dev.chrisbanes.haze:haze-materials:1.7.2")
 
-    // Live page sampling and refraction for the floating glass navigation bar.
-    implementation("io.github.kyant0:backdrop:1.0.6")
-    implementation("io.github.kyant0:shapes:1.2.0")
-
     // icons
     implementation("androidx.compose.material:material-icons-extended")
 
