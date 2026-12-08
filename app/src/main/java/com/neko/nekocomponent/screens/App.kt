@@ -1,5 +1,6 @@
 package com.neko.nekocomponent.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -31,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.navigation.HomeNavigation
 import com.neko.nekocomponent.navigation.SettingsNavigation
 import com.neko.nekocomponent.screens.home.HomeScreen
 import com.neko.nekocomponent.screens.setting.SettingScreen
@@ -41,6 +43,7 @@ import com.neko.nekocomponent.ui.glass.NekoGlassBottomNav
 import com.neko.nekocomponent.ui.glass.nekoGlassSource
 import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
+import com.neko.nekocomponent.ui.transition.SlideOverPageTransition
 
 @Composable
 fun App() {
@@ -103,7 +106,7 @@ private fun AppPage(destination: AppDestinations) {
 
     when (destination) {
 
-        AppDestinations.HOME -> HomeScreen(modifier = topSafeArea)
+        AppDestinations.HOME -> HomeNavigation(modifier = topSafeArea)
 
         AppDestinations.FAVORITES, AppDestinations.PROFILE -> Text(
             text = stringResource(R.string.placeholder_page, stringResource(destination.label)),

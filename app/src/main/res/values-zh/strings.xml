@@ -13,6 +13,7 @@
 
     <!-- home page -->
     <string name="nav_home">主页</string>
+    <string name="nav_home_note_one_section">人们总会习惯性地高估自己的自控力</string>
 
     <!-- setting page -->
     <string name="nav_setting">设置</string>

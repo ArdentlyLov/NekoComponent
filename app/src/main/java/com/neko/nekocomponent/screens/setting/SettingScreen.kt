@@ -46,6 +46,7 @@ import dev.chrisbanes.haze.hazeSource
 internal fun SettingScreen(
     modifier: Modifier = Modifier,
     onNavigate: (SettingsDestination) -> Unit = {},
+    onBackClick: () -> Unit = {}
 ) {
     val spacing = NekoDesign.spacing
     val background = NekoDesign.colors.background
@@ -157,6 +158,7 @@ internal fun SettingScreen(
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
+            onBackClick = onBackClick
         )
     }
 }

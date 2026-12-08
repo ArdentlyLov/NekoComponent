@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -51,7 +52,7 @@ import dev.chrisbanes.haze.hazeSource
 fun HomeScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
-    onBackClick: () -> Unit = {},
+    onSettingsClick: () -> Unit = {},
 ){
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
@@ -95,6 +96,10 @@ fun HomeScreen(
                     NekoCollapsingLargeTitle(
                         text = stringResource(R.string.nav_home),
                         progress = titleProgress
+                    )
+
+                    Text(
+                        text = stringResource(R.string.nav_home_note_one_section)
                     )
 
                     NekoSectionCard(
@@ -163,7 +168,7 @@ fun HomeScreen(
             topInset = topInset,
             headerHeight = headerHeight,
             trailingIcon = Icons.Filled.MoreVert,
-//            onTrailingClick = onSettingsClick,
+            onTrailingClick = onSettingsClick,
             trailingContentDescription = "settings",
             backButtonBackdrop = backButtonBackdrop,
         )

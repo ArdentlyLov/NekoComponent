@@ -29,7 +29,7 @@ internal fun Modifier.swipeBack(
 
         // Give child scrollables first refusal. A tap or vertical scroll never pauses the page.
         while (true) {
-            val event = awaitPointerEvent(PointerEventPass.Final)
+            val event = awaitPointerEvent(PointerEventPass.Main)
             val change = event.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
             if (!change.pressed || event.changes.any { it.id != down.id && it.pressed }) {
                 return@awaitEachGesture
