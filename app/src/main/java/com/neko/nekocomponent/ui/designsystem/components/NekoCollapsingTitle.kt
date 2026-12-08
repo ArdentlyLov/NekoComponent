@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -37,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.NekoDesign.spacing
+import com.neko.nekocomponent.ui.glass.GlassPanel
+import com.neko.nekocomponent.ui.glass.NekoGlassStyle
 import kotlin.math.ceil
 
 private val DefaultTitleFadeDistance = 56.dp
@@ -124,20 +127,27 @@ fun NekoCollapsingTopBarTitle(
                     .size(48.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(NekoDesign.colors.surfaceVariant)
-                        .clickable(onClick = onBackClick),
-                    contentAlignment = Alignment.Center,
+                // The page's top bar already provides the backdrop blur.
+                GlassPanel(
+                    modifier = Modifier.size(40.dp),
+                    backdrop = {},
+                    shape = CircleShape,
+                    style = NekoGlassStyle.Liquid,
+                    blurRadius = 0.dp,
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                        contentDescription = "返回",
-                        modifier = Modifier.size(24.dp),
-                        tint = NekoDesign.colors.onSurfaceVariant,
-                    )
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .clickable(role = Role.Button, onClick = onBackClick),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                            contentDescription = "返回",
+                            modifier = Modifier.size(24.dp),
+                            tint = NekoDesign.colors.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }
