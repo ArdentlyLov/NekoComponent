@@ -160,13 +160,9 @@ fun NekoCollapsingTopBarTitle(
                     .size(48.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(NekoDesign.colors.surfaceVariant)
-                        .clickable(onClick = onTrailingClick),
-                    contentAlignment = Alignment.Center,
+                NekoGlassRoundButton(
+                    backdrop = backButtonBackdrop,
+                    onClick = onTrailingClick,
                 ) {
                     Icon(
                         imageVector = trailingIcon,

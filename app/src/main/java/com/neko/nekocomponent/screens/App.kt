@@ -32,6 +32,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.navigation.SettingsNavigation
+import com.neko.nekocomponent.screens.home.HomeScreen
 import com.neko.nekocomponent.screens.setting.SettingScreen
 import com.neko.nekocomponent.ui.catalog.DesignSystemScreen
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
@@ -43,7 +44,7 @@ import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 
 @Composable
 fun App() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.SETTING) }
+    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
     val tabStates = rememberSaveableStateHolder()
     var navClearancePx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
@@ -101,11 +102,8 @@ private fun AppPage(destination: AppDestinations) {
     )
 
     when (destination) {
-        AppDestinations.SETTING -> SettingsNavigation { onNavigate ->
-            SettingScreen(onNavigate = onNavigate)
-        }
 
-        AppDestinations.HOME -> DesignSystemScreen(modifier = topSafeArea)
+        AppDestinations.HOME -> HomeScreen(modifier = topSafeArea)
 
         AppDestinations.FAVORITES, AppDestinations.PROFILE -> Text(
             text = stringResource(R.string.placeholder_page, stringResource(destination.label)),
@@ -119,7 +117,6 @@ private enum class AppDestinations(
     @get:StringRes val label: Int,
     @get:DrawableRes val icon: Int,
 ) {
-    SETTING(R.string.nav_setting, R.drawable.ic_home),
     HOME(R.string.nav_home, R.drawable.ic_home),
     FAVORITES(R.string.nav_favorites, R.drawable.ic_favorite),
     PROFILE(R.string.nav_profile, R.drawable.ic_account_box),

@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Neko组件</string>
-    <string name="nav_home">首页</string>
     <string name="nav_favorites">收藏</string>
     <string name="nav_profile">我的</string>
     <string name="placeholder_page">%1$s · 暂未实现</string>
@@ -11,6 +10,9 @@
     <string name="design_show_details">展开详情</string>
     <string name="design_hide_details">收起详情</string>
     <string name="design_card_details">详情按统一的动效设置展开并淡入，收起时淡出。</string>
+
+    <!-- home page -->
+    <string name="nav_home">主页</string>
 
     <!-- setting page -->
     <string name="nav_setting">设置</string>
