@@ -1,5 +1,6 @@
 package com.neko.nekocomponent.ui.designsystem.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -21,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
 import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
+import com.neko.nekocomponent.ui.glass.nekoGlassSource
+import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
@@ -40,6 +43,8 @@ internal fun NekoDetailPage(
     val headerHeight = topInset + 64.dp
 
     val hazeState = remember { HazeState() }
+    // Record only the list, not the Haze overlay or the button that samples it.
+    val backButtonBackdrop = rememberNekoGlassBackdrop()
     val listState = rememberLazyListState()
     val overscroll = rememberOverscroll(listState)
     val isScrolled by remember(listState) {
@@ -61,6 +66,8 @@ internal fun NekoDetailPage(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
+                .nekoGlassSource(backButtonBackdrop)
+                .background(background)
                 .then(if (isScrolled) Modifier.hazeSource(hazeState) else Modifier)
                 .graphicsLayer { translationY = overscroll.translationY },
             state = listState,
@@ -100,6 +107,7 @@ internal fun NekoDetailPage(
             topInset = topInset,
             headerHeight = headerHeight,
             onBackClick = onBackClick,
+            backButtonBackdrop = backButtonBackdrop,
         )
     }
 }

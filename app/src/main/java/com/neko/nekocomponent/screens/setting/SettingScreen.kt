@@ -157,7 +157,6 @@ internal fun SettingScreen(
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
-            maxTitleBlurRadius = 8.dp,
         )
     }
 }

@@ -1,6 +1,5 @@
 package com.neko.nekocomponent.ui.designsystem.components
 
-import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -25,8 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.BlurEffect
-import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -38,8 +35,8 @@ import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.NekoDesign.spacing
-import com.neko.nekocomponent.ui.glass.GlassPanel
-import com.neko.nekocomponent.ui.glass.NekoGlassStyle
+import com.neko.nekocomponent.ui.glass.NekoGlassBackdrop
+import com.neko.nekocomponent.ui.glass.nekoGlass
 import kotlin.math.ceil
 
 private val DefaultTitleFadeDistance = 56.dp
@@ -108,8 +105,8 @@ fun NekoCollapsingTopBarTitle(
     onBackClick: (() -> Unit)? = null,
     trailingIcon: ImageVector? = null,
     trailingContentDescription: String? = null,
-    maxTitleBlurRadius: Dp = 0.dp,
     onTrailingClick: (() -> Unit)? = null,
+    backButtonBackdrop: NekoGlassBackdrop? = null,
 ) {
     Box(
         modifier = modifier
@@ -127,27 +124,19 @@ fun NekoCollapsingTopBarTitle(
                     .size(48.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                // The page's top bar already provides the backdrop blur.
-                GlassPanel(
-                    modifier = Modifier.size(40.dp),
-                    backdrop = {},
-                    shape = CircleShape,
-                    style = NekoGlassStyle.Liquid,
-                    blurRadius = 0.dp,
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .nekoGlass(backdrop = backButtonBackdrop)
+                        .clickable(role = Role.Button, onClick = onBackClick),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .clickable(role = Role.Button, onClick = onBackClick),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                            contentDescription = "返回",
-                            modifier = Modifier.size(24.dp),
-                            tint = NekoDesign.colors.onSurfaceVariant,
-                        )
-                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        contentDescription = "返回",
+                        modifier = Modifier.size(24.dp),
+                        tint = NekoDesign.colors.onSurfaceVariant,
+                    )
                 }
             }
         }
@@ -163,12 +152,6 @@ fun NekoCollapsingTopBarTitle(
                     val s = 0.92f + 0.08f * p
                     scaleX = s
                     scaleY = s
-
-                    if (maxTitleBlurRadius > 0.dp && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        val radius = (1f - p) * maxTitleBlurRadius.toPx()
-                        clip = p > 0f && radius > 0f
-                        renderEffect = if (clip) BlurEffect(radius, radius, TileMode.Clamp) else null
-                    }
                 },
             style = NekoDesign.typography.titleLarge,
             color = NekoDesign.colors.onBackground,

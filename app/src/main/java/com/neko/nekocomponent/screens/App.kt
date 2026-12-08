@@ -7,16 +7,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -29,7 +24,6 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -42,6 +36,9 @@ import com.neko.nekocomponent.screens.setting.SettingScreen
 import com.neko.nekocomponent.ui.catalog.DesignSystemScreen
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
+import com.neko.nekocomponent.ui.glass.NekoGlassBottomNav
+import com.neko.nekocomponent.ui.glass.nekoGlassSource
+import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 
 @Composable
@@ -52,8 +49,16 @@ fun App() {
     val density = LocalDensity.current
     val horizontalInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
 
-    Box(Modifier.fillMaxSize().background(NekoDesign.colors.background)) {
-        Box(Modifier.fillMaxSize().windowInsetsPadding(horizontalInsets)) {
+    val navBackdrop = rememberNekoGlassBackdrop()
+
+    Box(Modifier.fillMaxSize()) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .nekoGlassSource(navBackdrop)
+                .background(NekoDesign.colors.background)
+                .windowInsetsPadding(horizontalInsets),
+        ) {
             CompositionLocalProvider(
                 LocalFloatingNavClearance provides with(density) { navClearancePx.toDp() },
             ) {
@@ -63,12 +68,28 @@ fun App() {
             }
         }
 
-        FloatingBottomNav(
-            currentDestination = currentDestination,
-            onSelect = { currentDestination = it },
+        NekoGlassBottomNav(
+            items = AppDestinations.entries,
+            selectedItem = currentDestination,
+            onSelected = { currentDestination = it },
+            backdrop = navBackdrop,
+            label = { stringResource(it.label) },
+            icon = { destination, iconModifier ->
+                Icon(
+                    painter = painterResource(destination.icon),
+                    contentDescription = null,
+                    modifier = iconModifier,
+                )
+            },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .onSizeChanged { navClearancePx = it.height },
+                .onSizeChanged { navClearancePx = it.height }
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(
+                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
+                    ),
+                )
+                .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
         )
     }
 }
@@ -91,46 +112,6 @@ private fun AppPage(destination: AppDestinations) {
             modifier = topSafeArea.padding(NekoDesign.spacing.pageInset),
             style = NekoDesign.typography.headlineMedium,
         )
-    }
-}
-
-@Composable
-private fun FloatingBottomNav(
-    currentDestination: AppDestinations,
-    onSelect: (AppDestinations) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        modifier = modifier
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(
-                    WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
-                ),
-            )
-            .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
-            .fillMaxWidth(),
-        shape = RoundedCornerShape(32.dp),
-        color = NekoDesign.colors.surfaceContainerHigh,
-        shadowElevation = 8.dp,
-    ) {
-        NavigationBar(
-            containerColor = Color.Transparent,
-            windowInsets = WindowInsets(0, 0, 0, 0),
-        ) {
-            AppDestinations.entries.forEach { destination ->
-                NavigationBarItem(
-                    selected = destination == currentDestination,
-                    onClick = { onSelect(destination) },
-                    icon = {
-                        Icon(
-                            painter = painterResource(destination.icon),
-                            contentDescription = null,
-                        )
-                    },
-                    label = { Text(stringResource(destination.label)) },
-                )
-            }
-        }
     }
 }
 

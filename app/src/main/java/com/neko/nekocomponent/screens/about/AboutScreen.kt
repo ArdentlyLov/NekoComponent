@@ -1,5 +1,6 @@
 package com.neko.nekocomponent.screens.about
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,6 +43,8 @@ import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopB
 import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
 import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
 import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
+import com.neko.nekocomponent.ui.glass.nekoGlassSource
+import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -61,6 +64,8 @@ fun AboutScreen(
     val headerHeight = topInset + 64.dp
     val typography = NekoDesign.typography
 
+    // Record only the list, not the Haze overlay or the button that samples it.
+    val backButtonBackdrop = rememberNekoGlassBackdrop()
     val listState = rememberLazyListState()
     val overscroll = rememberOverscroll(listState)
 
@@ -84,6 +89,8 @@ fun AboutScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
+                .nekoGlassSource(backButtonBackdrop)
+                .background(colors.background)
                 .then(if (isScrolled) Modifier.hazeSource(hazeState) else Modifier)
                 .graphicsLayer { translationY = overscroll.translationY },
             state = listState,
@@ -181,7 +188,8 @@ fun AboutScreen(
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
-            onBackClick = onBackClick
+            onBackClick = onBackClick,
+            backButtonBackdrop = backButtonBackdrop,
         )
     }
 }
