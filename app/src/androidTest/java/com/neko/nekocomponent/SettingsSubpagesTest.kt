@@ -90,7 +90,7 @@ class SettingsSubpagesTest {
 
     private fun openSettingsPage(entry: Int) {
         composeRule.onNodeWithText(text(entry)).performScrollTo().performClick()
-        composeRule.onNodeWithText(text(R.string.nav_home)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.nav_home)).assertIsDisplayed()
     }
 
     private fun assertSettingsDisplayed(entry: Int, detail: Int) {

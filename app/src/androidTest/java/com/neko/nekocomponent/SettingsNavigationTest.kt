@@ -1,17 +1,22 @@
 package com.neko.nekocomponent
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.down
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.moveTo
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
@@ -30,11 +35,48 @@ class SettingsNavigationTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun aboutHidesMainScaffoldAndToolbarBackReturnsToSettings() {
+    fun aboutKeepsFloatingNavigationAndToolbarBackReturnsToSettings() {
         openAbout()
 
         composeRule.onNodeWithContentDescription("返回").performClick()
 
+        assertSettingsDisplayed()
+    }
+
+    @Test
+    fun tappingFloatingHomeFromAboutSwitchesTabs() {
+        val home = homeTab()
+        val viewport = composeRule.onNode(hasScrollAction()).fetchSemanticsNode().boundsInRoot
+        val homeBounds = home.fetchSemanticsNode().boundsInRoot
+        assertTrue("The settings list extends behind the floating bar", viewport.bottom > homeBounds.bottom)
+
+        val tap = scrollAboutAboveFloatingNav()
+        composeRule.onRoot().performTouchInput { click(tap) }
+        assertAboutDisplayed()
+        assertEquals(homeBounds, home.fetchSemanticsNode().boundsInRoot)
+
+        home.performTouchInput { click() }.assertIsSelected()
+        composeRule.onNodeWithText(text(R.string.design_card_title)).assertIsDisplayed()
+        composeRule.onNodeWithText(text(R.string.about_software_info)).assertDoesNotExist()
+    }
+
+    @Test
+    fun switchingTabsKeepsTheFloatingBarInPlaceAndRestoresAbout() {
+        openAbout()
+        val home = homeTab()
+        val homeBounds = home.fetchSemanticsNode().boundsInRoot
+        for (label in listOf(R.string.nav_favorites, R.string.nav_profile)) {
+            tab(label).performTouchInput { click() }.assertIsSelected()
+            val placeholder = composeRule.activity.getString(R.string.placeholder_page, text(label))
+            composeRule.onNodeWithText(placeholder).assertIsDisplayed()
+            assertEquals(homeBounds, home.fetchSemanticsNode().boundsInRoot)
+        }
+
+        tab(R.string.nav_setting).performTouchInput { click() }.assertIsSelected()
+        assertAboutDisplayed()
+        assertEquals(homeBounds, home.fetchSemanticsNode().boundsInRoot)
+
+        pressBack()
         assertSettingsDisplayed()
     }
 
@@ -55,6 +97,8 @@ class SettingsNavigationTest {
         val about = composeRule.onNodeWithText(text(R.string.setting_about))
         about.performScrollTo()
         val width = composeRule.onRoot().fetchSemanticsNode().size.width
+        val home = homeTab()
+        val homeBounds = home.fetchSemanticsNode().boundsInRoot
         composeRule.mainClock.autoAdvance = false
         try {
             composeRule.mainClock.advanceTimeBy(400)
@@ -66,6 +110,8 @@ class SettingsNavigationTest {
             val earlyOpening = aboutBackButtonX()
             composeRule.mainClock.advanceTimeBy(192)
             val midOpening = aboutBackButtonX()
+            home.assertIsDisplayed()
+            assertEquals(homeBounds, home.fetchSemanticsNode().boundsInRoot)
             composeRule.mainClock.advanceTimeBy(192)
             val lateOpening = aboutBackButtonX()
             composeRule.mainClock.advanceTimeBy(192)
@@ -91,9 +137,7 @@ class SettingsNavigationTest {
 
     @Test
     fun touchingAboutNearTheEndOfToolbarReturnReopensIt() {
-        val about = composeRule.onNodeWithText(text(R.string.setting_about))
-        about.performScrollTo()
-        val tap = about.fetchSemanticsNode().boundsInRoot.center
+        val tap = scrollAboutAboveFloatingNav()
         val window = composeRule.onRoot()
         val width = window.fetchSemanticsNode().size.width
         openAbout()
@@ -119,10 +163,10 @@ class SettingsNavigationTest {
 
     @Test
     fun touchingAboutImmediatelyAfterSwipeReturnReopensIt() {
-        val about = composeRule.onNodeWithText(text(R.string.setting_about))
-        about.performScrollTo()
-        val tap = about.fetchSemanticsNode().boundsInRoot.center
-        val settingsTabBar = composeRule.onAllNodesWithText(text(R.string.nav_home))
+        val tap = scrollAboutAboveFloatingNav()
+        val settingsRows = composeRule.onAllNodes(
+            hasText(text(R.string.setting_about)) and hasClickAction(),
+        )
         val window = composeRule.onRoot()
         openAbout()
 
@@ -137,7 +181,7 @@ class SettingsNavigationTest {
                 )
             }
             val deadline = clock.currentTime + 1_000
-            while (settingsTabBar.fetchSemanticsNodes().isEmpty() && clock.currentTime < deadline) {
+            while (settingsRows.fetchSemanticsNodes().isEmpty() && clock.currentTime < deadline) {
                 clock.advanceTimeByFrame()
             }
             assertSettingsDisplayed()
@@ -447,9 +491,27 @@ class SettingsNavigationTest {
         assertAboutDisplayed()
     }
 
+    private fun scrollAboutAboveFloatingNav(): Offset {
+        val about = composeRule.onNodeWithText(text(R.string.setting_about)).performScrollTo()
+        val navTop = homeTab().fetchSemanticsNode().boundsInRoot.top
+        val overlap = about.fetchSemanticsNode().boundsInRoot.bottom - navTop
+        if (overlap >= 0f) {
+            composeRule.onNode(hasScrollAction())
+                .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, overlap + 1f) }
+        }
+        val bounds = about.fetchSemanticsNode().boundsInRoot
+        assertTrue("The last Settings row can scroll above the floating bar", bounds.bottom < navTop)
+        return bounds.center
+    }
+
+    private fun homeTab() = tab(R.string.nav_home)
+
+    private fun tab(label: Int) =
+        composeRule.onNode(hasText(text(label)) and hasClickAction())
+
     private fun assertAboutDisplayed() {
         composeRule.onNodeWithText(text(R.string.about_software_info)).assertIsDisplayed()
-        composeRule.onNodeWithText(text(R.string.nav_home)).assertDoesNotExist()
+        homeTab().assertIsDisplayed()
     }
 
     private fun assertSettingsDisplayed() {

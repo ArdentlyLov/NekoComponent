@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCard
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
@@ -39,7 +40,8 @@ fun DesignSystemScreen(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(spacing.pageInset),
+            .padding(spacing.pageInset)
+            .padding(bottom = LocalFloatingNavClearance.current),
         verticalArrangement = Arrangement.spacedBy(spacing.large),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(spacing.small)) {

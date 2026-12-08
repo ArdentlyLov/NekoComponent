@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.NekoDesign.spacing
 import kotlin.math.ceil
@@ -58,7 +59,7 @@ internal fun NekoCollapsingTitleLayout(
         start = spacing.pageInset,
         end = spacing.pageInset,
         top = headerHeight + spacing.small,
-        bottom = spacing.large + bottomInset,
+        bottom = spacing.large + maxOf(bottomInset, LocalFloatingNavClearance.current),
     )
     BoxWithConstraints(modifier = modifier) {
         val titleProgress =
