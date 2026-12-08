@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,13 +23,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.navigation.SettingsDestination
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoListDivider
-import com.neko.nekocomponent.ui.designsystem.components.NekoListLinkRow
 import com.neko.nekocomponent.ui.designsystem.components.NekoListToggle
+import com.neko.nekocomponent.ui.designsystem.components.NekoNavigationLinkRow
 import com.neko.nekocomponent.ui.designsystem.components.NekoProfileCard
 import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
 import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
@@ -43,22 +43,18 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeSource
 
 @Composable
-fun SettingScreen(
+internal fun SettingScreen(
     modifier: Modifier = Modifier,
-    hazeState: HazeState = remember { HazeState() },
-    onAboutClick: () -> Unit = {}
+    onNavigate: (SettingsDestination) -> Unit = {},
+    onBackClick: () -> Unit = {}
 ) {
     val spacing = NekoDesign.spacing
-    val colors = NekoDesign.colors
+    val background = NekoDesign.colors.background
     val topInset = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
     val headerHeight = topInset + 64.dp
 
+    val hazeState = remember { HazeState() }
     val listState = rememberLazyListState()
-    val isScrolled by remember(listState) {
-        derivedStateOf {
-            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
-        }
-    }
     val overscroll = rememberOverscroll(listState)
 
     var searchDiscovery by remember { mutableStateOf(false) }
@@ -79,6 +75,7 @@ fun SettingScreen(
                 .hazeSource(hazeState)
                 .graphicsLayer { translationY = overscroll.translationY },
             state = listState,
+            overscrollEffect = null,
             contentPadding = contentPadding,
             verticalArrangement = Arrangement.spacedBy(spacing.large),
         ) {
@@ -98,21 +95,21 @@ fun SettingScreen(
                     }
 
                     NekoSectionCard(title = stringResource(R.string.setting_section_appearance)) {
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             title = stringResource(R.string.setting_lyrics),
-                            onClick = { /* todo */ },
+                            onClick = { onNavigate(SettingsDestination.LYRICS) },
                         )
                         NekoListDivider()
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             title = stringResource(R.string.setting_interface),
-                            onClick = { /* todo */ },
+                            onClick = { onNavigate(SettingsDestination.USER_INTERFACE) },
                         )
                     }
 
                     NekoSectionCard(title = stringResource(R.string.setting_section_playback)) {
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             title = stringResource(R.string.setting_audio_quality),
-                            onClick = { /* todo */ },
+                            onClick = { onNavigate(SettingsDestination.AUDIO_QUALITY) },
                         )
                         NekoListDivider()
                         NekoListToggle(
@@ -129,13 +126,14 @@ fun SettingScreen(
                             onCheckedChange = { searchDiscovery = it },
                         )
                         NekoListDivider()
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             stringResource(R.string.setting_storage),
-                            onClick = { /* todo */ })
+                            onClick = { onNavigate(SettingsDestination.DATASTORAGE)}
+                        )
                         NekoListDivider()
-                        NekoListLinkRow(
+                        NekoNavigationLinkRow(
                             title = stringResource(R.string.setting_about),
-                            onClick = onAboutClick,
+                            onClick = { onNavigate(SettingsDestination.ABOUT) },
                         )
                     }
 
@@ -145,12 +143,12 @@ fun SettingScreen(
 
         NekoProgressiveHazeTopBar(
             hazeState = hazeState,
-            isScrolled = isScrolled,
+            isScrolled = false, // The optional solid background is disabled.
             height = headerHeight,
             showBackground = false,
             hazeStyle = HazeStyle(
-                backgroundColor = colors.background,
-                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                backgroundColor = background,
+                tint = HazeTint(background.copy(alpha = 0.30f)),
                 blurRadius = 24.dp,
             ),
         )
@@ -160,6 +158,7 @@ fun SettingScreen(
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
+            onBackClick = onBackClick
         )
     }
 }

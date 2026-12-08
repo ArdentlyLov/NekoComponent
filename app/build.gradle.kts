@@ -22,8 +22,8 @@ android {
     buildTypes {
         release {
             optimization {
+                // Use the default whole-program R8 scope. Partial scope caused a Kotlin class access error at startup.
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }

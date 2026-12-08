@@ -1,5 +1,6 @@
 package com.neko.nekocomponent.screens.about
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,6 +43,8 @@ import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopB
 import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
 import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
 import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
+import com.neko.nekocomponent.ui.glass.nekoGlassSource
+import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -56,10 +59,13 @@ fun AboutScreen(
 ) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
-    val topInset = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
+    val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
+    val topInset = safeDrawing.calculateTopPadding()
     val headerHeight = topInset + 64.dp
     val typography = NekoDesign.typography
 
+    // Record only the list, not the Haze overlay or the button that samples it.
+    val backButtonBackdrop = rememberNekoGlassBackdrop()
     val listState = rememberLazyListState()
     val overscroll = rememberOverscroll(listState)
 
@@ -73,6 +79,7 @@ fun AboutScreen(
     NekoCollapsingTitleLayout(
         listState = listState,
         headerHeight = headerHeight,
+        bottomInset = safeDrawing.calculateBottomPadding(),
         modifier = modifier
             .fillMaxSize()
             .clipToBounds()
@@ -82,7 +89,9 @@ fun AboutScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .hazeSource(hazeState)
+                .nekoGlassSource(backButtonBackdrop)
+                .background(colors.background)
+                .then(if (isScrolled) Modifier.hazeSource(hazeState) else Modifier)
                 .graphicsLayer { translationY = overscroll.translationY },
             state = listState,
             overscrollEffect = null,
@@ -159,24 +168,28 @@ fun AboutScreen(
             }
         }
 
-        NekoProgressiveHazeTopBar(
-            hazeState = hazeState,
-            isScrolled = isScrolled,
-            height = headerHeight,
-            showBackground = false,
-            hazeStyle = HazeStyle(
-                backgroundColor = colors.background,
-                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
-                blurRadius = 24.dp,
-            ),
-        )
+        // Nothing passes under the top bar at rest, so only capture and blur when scrolled.
+        if (isScrolled) {
+            NekoProgressiveHazeTopBar(
+                hazeState = hazeState,
+                isScrolled = true,
+                height = headerHeight,
+                showBackground = false,
+                hazeStyle = HazeStyle(
+                    backgroundColor = colors.background,
+                    tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                    blurRadius = 24.dp,
+                ),
+            )
+        }
 
         NekoCollapsingTopBarTitle(
             text = stringResource(R.string.nav_about),
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
-            onBackClick = onBackClick
+            onBackClick = onBackClick,
+            backButtonBackdrop = backButtonBackdrop,
         )
     }
 }

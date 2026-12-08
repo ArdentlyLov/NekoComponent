@@ -16,6 +16,7 @@ class DesignSystemScreenTest {
 
     @Test
     fun detailsAreHiddenUntilExpandedAndDisappearAfterCollapse() {
+        openHome()
         val details = composeRule.onNodeWithText(text(R.string.design_card_details))
         details.assertDoesNotExist()
 
@@ -28,14 +29,21 @@ class DesignSystemScreenTest {
 
     @Test
     fun designSystemScreenAppearsOnHome() {
-        val title = composeRule.onNodeWithText(text(R.string.design_title))
-        title.assertIsDisplayed()
+        val cardTitle = composeRule.onNodeWithText(text(R.string.design_card_title))
+        cardTitle.assertDoesNotExist()
+
+        openHome()
+        cardTitle.assertIsDisplayed()
 
         composeRule.onNodeWithText(text(R.string.nav_favorites)).performClick()
-        title.assertDoesNotExist()
+        cardTitle.assertDoesNotExist()
 
+        openHome()
+        cardTitle.assertIsDisplayed()
+    }
+
+    private fun openHome() {
         composeRule.onNodeWithText(text(R.string.nav_home)).performClick()
-        title.assertIsDisplayed()
     }
 
     private fun text(id: Int): String = composeRule.activity.getString(id)
