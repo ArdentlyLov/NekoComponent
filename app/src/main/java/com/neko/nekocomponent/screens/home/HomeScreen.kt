@@ -1,6 +1,5 @@
 package com.neko.nekocomponent.screens.home
 
-import android.graphics.drawable.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,15 +27,11 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
-import com.neko.nekocomponent.ui.designsystem.components.NekoCard
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoListDivider
-import com.neko.nekocomponent.ui.designsystem.components.NekoListLinkColumn
 import com.neko.nekocomponent.ui.designsystem.components.NekoListLinkRow
-import com.neko.nekocomponent.ui.designsystem.components.NekoListToggle
-import com.neko.nekocomponent.ui.designsystem.components.NekoProfileCard
 import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
 import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
 import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
@@ -53,7 +49,8 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
     onSettingsClick: () -> Unit = {},
-){
+    onPersonalRadioClick: (() -> Unit)? = null,
+) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
     val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
@@ -103,15 +100,12 @@ fun HomeScreen(
                     )
 
                     NekoSectionCard(
-                        title = stringResource(R.string.about_software_info),
+                        title = stringResource(R.string.nav_home_curated_for_you),
+                        titleDescription = stringResource(R.string.nav_home_curated_for_you),
+                        titleStyle = NekoDesign.typography.titleLarge,
+                        titleEndArrowIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        iconSize = 42,
                     ) {
-                        NekoListLinkColumn(
-                            title = stringResource(R.string.about_software_app_name),
-                            subTitle = stringResource(R.string.about_software_app_version),
-                            onClick = { /* todo */ },
-                            trailingContent = {}
-                        )
-                        NekoListDivider()
                         NekoListLinkRow(
                             title = stringResource(R.string.about_software_update),
                             onClick = { /* todo */ },
@@ -124,15 +118,49 @@ fun HomeScreen(
                     }
 
                     NekoSectionCard(
-                        title = stringResource(R.string.about_software_info),
+                        title = stringResource(R.string.nav_home_personal_radio),
+                        titleDescription = stringResource(R.string.nav_home_personal_radio),
+                        titleStyle = NekoDesign.typography.titleLarge,
+                        titleEndArrowIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        iconSize = 42,
+                        onClick = onPersonalRadioClick,
                     ) {
-                        NekoListLinkColumn(
-                            title = stringResource(R.string.about_software_app_name),
-                            subTitle = stringResource(R.string.about_software_app_version),
+                        NekoListLinkRow(
+                            title = stringResource(R.string.about_software_update),
                             onClick = { /* todo */ },
-                            trailingContent = {}
                         )
                         NekoListDivider()
+                        NekoListLinkRow(
+                            title = stringResource(R.string.about_software_update),
+                            onClick = { /* todo */ },
+                        )
+                    }
+
+                    NekoSectionCard(
+                        title = stringResource(R.string.nav_home_new_hidden_gems),
+                        titleDescription = stringResource(R.string.nav_home_new_hidden_gems),
+                        titleStyle = NekoDesign.typography.titleLarge,
+                        titleEndArrowIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        iconSize = 42,
+                    ) {
+                        NekoListLinkRow(
+                            title = stringResource(R.string.about_software_update),
+                            onClick = { /* todo */ },
+                        )
+                        NekoListDivider()
+                        NekoListLinkRow(
+                            title = stringResource(R.string.about_software_update),
+                            onClick = { /* todo */ },
+                        )
+                    }
+
+                    NekoSectionCard(
+                        title = stringResource(R.string.nav_home_music_memories),
+                        titleDescription = stringResource(R.string.nav_home_music_memories),
+                        titleStyle = NekoDesign.typography.titleLarge,
+                        titleEndArrowIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        iconSize = 42,
+                    ) {
                         NekoListLinkRow(
                             title = stringResource(R.string.about_software_update),
                             onClick = { /* todo */ },

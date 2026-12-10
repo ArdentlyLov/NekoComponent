@@ -14,6 +14,10 @@
     <!-- home page -->
     <string name="nav_home">主页</string>
     <string name="nav_home_note_one_section">人们总会习惯性地高估自己的自控力</string>
+    <string name="nav_home_curated_for_you">为你精选</string>
+    <string name="nav_home_personal_radio">私人电台</string>
+    <string name="nav_home_music_memories">音乐回忆</string>
+    <string name="nav_home_new_hidden_gems">小众宝藏佳作</string>
 
     <!-- setting page -->
     <string name="nav_setting">设置</string>
