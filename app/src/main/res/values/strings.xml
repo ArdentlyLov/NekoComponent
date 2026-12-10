@@ -71,4 +71,8 @@
     <string name="data_storage_clear_cache">Clear cache</string>
     <string name="data_storage_clear_cache_unavailable">Not available yet</string>
     <string name="nav_home_note_one_section">People alway like hight think own fxxk</string>
+    <string name="nav_home_personal_radio">personal radio</string>
+    <string name="nav_home_music_memories">Music Memories</string>
+    <string name="nav_home_new_hidden_gems">Hidden Gems</string>
+    <string name="nav_home_curated_for_you">Curated For You</string>
 </resources>

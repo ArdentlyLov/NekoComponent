@@ -1,6 +1,8 @@
 package com.neko.nekocomponent.ui.designsystem.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,17 +14,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.neko.nekocomponent.screens.setting.SettingScreen
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 
@@ -68,17 +75,47 @@ fun NekoItemCard(
 @Composable
 fun NekoSectionCard(
     title: String,
+    titleDescription: String? = null,
+    titleStyle: TextStyle = NekoDesign.typography.titleSmall,
+    titleEndArrowIcon: ImageVector? = null,
+    iconSize: Int = 24,
+    onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val spacing = NekoDesign.spacing
-    Column(verticalArrangement = Arrangement.spacedBy(spacing.smallTitleToCard)) {
-        Text(
-            text = title,
-            modifier = Modifier.padding(start = spacing.cardInset).semantics { heading() },
-            style = NekoDesign.typography.titleSmall,
-            color = NekoDesign.colors.onSurfaceVariant,
+    val interactionSource = remember { MutableInteractionSource() }
+
+    val clickableModifier = if (onClick != null) {
+        Modifier.clickable(
+            interactionSource = interactionSource,
+            indication = null,
+            role = Role.Button,
+            onClick = onClick,
         )
+    } else {
+        Modifier
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(spacing.smallTitleToCard)) {
+        Row(Modifier.fillMaxWidth().then(clickableModifier), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = title,
+                modifier = Modifier
+                    .padding(start = spacing.cardInset)
+                    .semantics { heading() },
+                style = titleStyle,
+                color = NekoDesign.colors.onSurfaceVariant,
+            )
+            if (titleEndArrowIcon != null) {
+                Icon(
+                    imageVector = titleEndArrowIcon,
+                    contentDescription = titleDescription,
+                    modifier = Modifier.size(iconSize.dp).alpha(0.3f),
+                )
+            }
+        }
+
         NekoCard(modifier = Modifier.fillMaxWidth(), contentPadding = contentPadding) {
             Column(content = content)
         }
@@ -91,7 +128,7 @@ fun NekoProfileCard(
     subTitleName: String = "",
     userImg: String,
     modifier: Modifier = Modifier,
-){
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -142,12 +179,11 @@ fun NekoProfileCard(
 @Composable
 private fun NekoCardPreview() {
     NekoComponentTheme(dynamicColor = false) {
-        Surface {
-            NekoItemCard{
-                Text("card test")
-                Text("card test")
+        Column() {
+            NekoItemCard {
                 Text("card test")
             }
+
         }
     }
 }

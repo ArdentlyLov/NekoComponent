@@ -36,6 +36,8 @@ import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopB
 import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
 import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
 import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
+import com.neko.nekocomponent.ui.glass.nekoGlassSource
+import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
@@ -54,6 +56,7 @@ internal fun SettingScreen(
     val headerHeight = topInset + 64.dp
 
     val hazeState = remember { HazeState() }
+    val backButtonBackdrop = rememberNekoGlassBackdrop()
     val listState = rememberLazyListState()
     val overscroll = rememberOverscroll(listState)
 
@@ -72,6 +75,7 @@ internal fun SettingScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
+                .nekoGlassSource(backButtonBackdrop)
                 .hazeSource(hazeState)
                 .graphicsLayer { translationY = overscroll.translationY },
             state = listState,
@@ -158,7 +162,8 @@ internal fun SettingScreen(
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
-            onBackClick = onBackClick
+            onBackClick = onBackClick,
+            backButtonBackdrop = backButtonBackdrop,
         )
     }
 }

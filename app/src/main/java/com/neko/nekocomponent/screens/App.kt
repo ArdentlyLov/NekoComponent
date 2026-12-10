@@ -32,10 +32,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.navigation.HomeDestination
 import com.neko.nekocomponent.navigation.HomeNavigation
-import com.neko.nekocomponent.navigation.SettingsNavigation
 import com.neko.nekocomponent.screens.home.HomeScreen
-import com.neko.nekocomponent.screens.setting.SettingScreen
 import com.neko.nekocomponent.ui.catalog.DesignSystemScreen
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
@@ -106,7 +105,12 @@ private fun AppPage(destination: AppDestinations) {
 
     when (destination) {
 
-        AppDestinations.HOME -> HomeNavigation(modifier = topSafeArea)
+        AppDestinations.HOME -> HomeNavigation { onNavigate ->
+            HomeScreen(
+                onSettingsClick = { onNavigate(HomeDestination.SETTINGS) },
+                onPersonalRadioClick = { onNavigate(HomeDestination.PLAYLIST) },
+            )
+        }
 
         AppDestinations.FAVORITES, AppDestinations.PROFILE -> Text(
             text = stringResource(R.string.placeholder_page, stringResource(destination.label)),
