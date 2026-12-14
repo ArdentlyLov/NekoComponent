@@ -21,7 +21,9 @@
 
     <!-- playlist page -->
     <string name="nav_playlist">PLAYLIST</string>
+    <string name="nav_playlist_player">播放</string>
     <string name="nav_playlist_track_count">共 %1$d 首，约 %2$d 分钟</string>
+    <string name="nav_playlist_media_header_track_count"> %1$d 首 · PLAYLIST</string>
 
     <!-- setting page -->
     <string name="nav_setting">设置</string>

@@ -1,6 +1,8 @@
 package com.neko.nekocomponent.ui.designsystem
 
+import androidx.compose.foundation.Indication
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
@@ -23,3 +25,6 @@ object NekoDesign {
 
 /** Bottom clearance for scroll content padding. It must not reduce the page viewport. */
 internal val LocalFloatingNavClearance = compositionLocalOf { 0.dp }
+
+@Composable
+fun nekoRipple(): Indication = ripple(color = NekoDesign.colors.onSurface)
