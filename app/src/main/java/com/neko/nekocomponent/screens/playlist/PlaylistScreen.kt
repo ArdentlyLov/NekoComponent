@@ -1,4 +1,4 @@
-package com.neko.nekocomponent.screens.playList
+package com.neko.nekocomponent.screens.playlist
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,6 +36,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,12 +46,14 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.neko.nekocomponent.R
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
@@ -73,7 +77,7 @@ data class PlaylistTrack(
 )
 
 @Composable
-internal fun PlayListScreen(
+internal fun PlaylistScreen(
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit = {},
     onShuffleClick: () -> Unit = {},
@@ -127,21 +131,21 @@ internal fun PlayListScreen(
                 .graphicsLayer { translationY = overscroll.translationY },
             state = listState,
             overscrollEffect = null,
-            contentPadding = contentPadding,
         ) {
             item(key = "playlist_header") {
                 Column(
                     modifier = modifier
                         .fillMaxWidth()
-                        .padding(top = topInset + 32.dp), // 留出状态栏空间
+                        .padding(top = topInset + 68.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(300.dp) // 类似图片中的大图尺寸
+                            .size(300.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(coverColor),
                     ) {
+                        // first cover img
                     }
 
                     Spacer(Modifier.height(24.dp))
@@ -249,7 +253,21 @@ internal fun PlayListScreen(
                 }
             }
 
-            item { Spacer(Modifier.height(32.dp)) }
+            item {
+                val playlistTrackCount by remember { mutableIntStateOf(15) }
+                val playlistDurationMinutes by remember { mutableIntStateOf(90) }
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 88.dp, end = 20.dp),
+                    color = NekoDesign.colors.onSurfaceVariant.copy(alpha = 0.08f),
+                )
+                Text(
+                    text = stringResource(R.string.nav_playlist_track_count,playlistTrackCount, playlistDurationMinutes),
+                    style = NekoDesign.typography.titleMedium,
+                    color = NekoDesign.colors.onSurface,
+                    modifier = Modifier.padding( horizontal = NekoDesign.spacing.pageInset + 32.dp, vertical = NekoDesign.spacing.small),
+                    )
+                Spacer(Modifier.height(240.dp))
+            }
         }
 
         NekoProgressiveHazeTopBar(
@@ -266,6 +284,8 @@ internal fun PlayListScreen(
 
         NekoCollapsingTopBarTitle(
             text = playlistName,
+            textStyle = NekoDesign.typography.titleLarge.copy(fontSize = 20.sp,
+                lineHeight = 28.sp,),
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
@@ -274,7 +294,6 @@ internal fun PlayListScreen(
         )
     }
 }
-
 
 @Composable
 private fun TrackRow(
@@ -287,7 +306,7 @@ private fun TrackRow(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = NekoDesign.spacing.pageInset, vertical = NekoDesign.spacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -337,13 +356,12 @@ private fun TrackRow(
     }
 }
 
-
 @PreviewLightDark
 @Composable
 private fun PlayListScreenPreview() {
     NekoComponentTheme(dynamicColor = false) {
         Surface(color = NekoDesign.colors.background) {
-            PlayListScreen()
+            PlaylistScreen()
         }
     }
 }

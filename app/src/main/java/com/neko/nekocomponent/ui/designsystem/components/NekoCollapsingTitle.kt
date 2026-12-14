@@ -1,7 +1,5 @@
 package com.neko.nekocomponent.ui.designsystem.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -12,7 +10,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.Icon
@@ -23,12 +20,12 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
@@ -97,6 +94,7 @@ private fun rememberNekoCollapsingTitleProgress(
 @Composable
 fun NekoCollapsingTopBarTitle(
     text: String,
+    textStyle: TextStyle? = null,
     progress: State<Float>,
     topInset: Dp,
     headerHeight: Dp,
@@ -148,7 +146,7 @@ fun NekoCollapsingTopBarTitle(
                     scaleX = s
                     scaleY = s
                 },
-            style = NekoDesign.typography.titleLarge,
+            style = textStyle ?: NekoDesign.typography.titleLarge,
             color = NekoDesign.colors.onBackground,
         )
 
