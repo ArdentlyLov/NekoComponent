@@ -75,4 +75,7 @@
     <string name="nav_home_music_memories">Music Memories</string>
     <string name="nav_home_new_hidden_gems">Hidden Gems</string>
     <string name="nav_home_curated_for_you">Curated For You</string>
+    <string name="nav_playlist">PLAYLIST</string>
+    <string name="nav_playlist_track_count">%1$d tracks, about %2$d min</string>
+
 </resources>

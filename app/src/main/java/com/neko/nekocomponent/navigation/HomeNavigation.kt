@@ -7,9 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.res.stringResource
-import com.neko.nekocomponent.R
-import com.neko.nekocomponent.screens.playList.PlayListScreen
+import com.neko.nekocomponent.screens.playlist.PlaylistScreen
 import com.neko.nekocomponent.screens.setting.SettingScreen
 import com.neko.nekocomponent.ui.transition.SlideOverPageTransition
 
@@ -44,7 +42,7 @@ internal fun HomeNavigation(
             HomeDestination.SETTINGS -> SettingsNavigation { onNavigate ->
                 SettingScreen(onNavigate = onNavigate, onBackClick = onBack)
             }
-            HomeDestination.PLAYLIST -> PlayListScreen(
+            HomeDestination.PLAYLIST -> PlaylistScreen(
                 onBackClick = onBack,
                 onPlayAll = {},
                 onTrackClick = {},
