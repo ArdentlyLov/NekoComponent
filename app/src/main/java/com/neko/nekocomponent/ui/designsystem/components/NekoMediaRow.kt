@@ -71,7 +71,7 @@ fun NekoTrackRow(
         Icon(
             imageVector = Icons.Default.Star,
             contentDescription = null,
-            tint = if (track.isStarred) NekoDesign.colors.onSurfaceVariant.copy(alpha = 0.5f) else Color.Transparent,
+            tint = if (track.isStarred) NekoDesign.colors.onSurfaceVariant.copy(alpha = 1f) else NekoDesign.colors.onSurfaceVariant.copy(alpha = 0.4f),
             modifier = Modifier.size(16.dp),
         )
 
