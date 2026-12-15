@@ -69,6 +69,9 @@
     <string name="audio_quality_lossless">无损</string>
     <string name="audio_quality_lossless_description">保留原始音质，流量消耗最高</string>
 
+    <!-- search page -->
+    <string name="nav_search">搜索</string>
+
     <!-- about page -->
     <string name="nav_about">关于</string>
     <string name="about_software_info">软件信息</string>
