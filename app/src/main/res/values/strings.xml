@@ -99,4 +99,43 @@
     <string name="nav_library_private_radar">Private radar</string>
     <string name="nav_library_roaming_mode">Roaming mode</string>
 
+    <!-- roaming mode page -->
+    <string name="roaming_mode_status_on">ROAMING</string>
+    <string name="roaming_mode_status_off">PAUSED</string>
+    <string name="roaming_mode_headline">Wander through your own music.</string>
+    <string name="roaming_mode_description">A stream that follows your taste and drifts with the moment.</string>
+    <string name="roaming_mode_stat_tracks">1,284 liked tracks</string>
+    <string name="roaming_mode_stat_updated">Updated just now</string>
+    <string name="roaming_mode_discovery">Discovery</string>
+    <string name="roaming_mode_familiar">Familiar</string>
+    <string name="roaming_mode_familiar_description">Stay close to the songs you already love</string>
+    <string name="roaming_mode_balanced">Balanced</string>
+    <string name="roaming_mode_balanced_description">Half familiar, half new</string>
+    <string name="roaming_mode_adventurous">Adventurous</string>
+    <string name="roaming_mode_adventurous_description">Lean into the unknown</string>
+    <string name="roaming_mode_mood">Mood</string>
+    <string name="roaming_mode_mood_late_night">Late night</string>
+    <string name="roaming_mode_mood_focus">Focus</string>
+    <string name="roaming_mode_mood_commute">Commute</string>
+    <string name="roaming_mode_mood_rainy">Rainy</string>
+    <string name="roaming_mode_mood_energy">Energy</string>
+    <string name="roaming_mode_mood_slow">Slow</string>
+    <string name="roaming_mode_tuning">Fine tuning</string>
+    <string name="roaming_mode_keep_tempo">Keep the tempo steady</string>
+    <string name="roaming_mode_include_live">Include live recordings</string>
+    <string name="roaming_mode_skip_recent">Avoid recently played tracks</string>
+    <string name="roaming_mode_start">Start roaming</string>
+    <string name="roaming_mode_footnote">Skip anything you don\'t like; roaming learns as it plays.</string>
+
+    <!-- followed artists page -->
+    <string name="artists_following_count">Following · %1$d artists</string>
+    <string name="artists_result_count">%1$d results</string>
+    <string name="artists_song_count">%1$s · %2$d songs</string>
+    <string name="artists_empty_title">No artist matches \"%1$s\"</string>
+    <string name="artists_empty_hint">Try another name or genre.</string>
+
+    <!-- online playlist page -->
+    <string name="online_playlist_count">Curated picks · %1$d playlists</string>
+    <string name="online_playlist_meta">%1$d tracks · %2$s plays</string>
+
 </resources>

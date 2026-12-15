@@ -88,6 +88,45 @@
     <string name="nav_library_private_radar">私人雷达</string>
     <string name="nav_library_roaming_mode">漫游模式</string>
 
+    <!-- roaming mode page -->
+    <string name="roaming_mode_status_on">漫游中</string>
+    <string name="roaming_mode_status_off">已暂停</string>
+    <string name="roaming_mode_headline">在自己的音乐里漫游。</string>
+    <string name="roaming_mode_description">跟着你的口味流动，也随此刻的心情漂移。</string>
+    <string name="roaming_mode_stat_tracks">1,284 首喜欢的歌曲</string>
+    <string name="roaming_mode_stat_updated">刚刚更新</string>
+    <string name="roaming_mode_discovery">探索度</string>
+    <string name="roaming_mode_familiar">熟悉</string>
+    <string name="roaming_mode_familiar_description">多听你本来就喜欢的歌</string>
+    <string name="roaming_mode_balanced">均衡</string>
+    <string name="roaming_mode_balanced_description">一半熟悉，一半新鲜</string>
+    <string name="roaming_mode_adventurous">冒险</string>
+    <string name="roaming_mode_adventurous_description">更多走向未知</string>
+    <string name="roaming_mode_mood">心情</string>
+    <string name="roaming_mode_mood_late_night">深夜</string>
+    <string name="roaming_mode_mood_focus">专注</string>
+    <string name="roaming_mode_mood_commute">通勤</string>
+    <string name="roaming_mode_mood_rainy">雨天</string>
+    <string name="roaming_mode_mood_energy">活力</string>
+    <string name="roaming_mode_mood_slow">舒缓</string>
+    <string name="roaming_mode_tuning">细节调整</string>
+    <string name="roaming_mode_keep_tempo">保持节奏稳定</string>
+    <string name="roaming_mode_include_live">包含现场版本</string>
+    <string name="roaming_mode_skip_recent">避免最近播放过的歌曲</string>
+    <string name="roaming_mode_start">开始漫游</string>
+    <string name="roaming_mode_footnote">不喜欢的可以直接跳过，漫游会边听边学习。</string>
+
+    <!-- followed artists page -->
+    <string name="artists_following_count">关注 %1$d 位艺人</string>
+    <string name="artists_result_count">%1$d 条结果</string>
+    <string name="artists_song_count">%1$s · %2$d 首歌曲</string>
+    <string name="artists_empty_title">没有找到与“%1$s”匹配的艺人</string>
+    <string name="artists_empty_hint">换个名字或流派试试。</string>
+
+    <!-- online playlist page -->
+    <string name="online_playlist_count">精选推荐 · %1$d 个歌单</string>
+    <string name="online_playlist_meta">%1$d 首 · %2$s 次播放</string>
+
     <!-- about page -->
     <string name="nav_about">关于</string>
     <string name="about_software_info">软件信息</string>
