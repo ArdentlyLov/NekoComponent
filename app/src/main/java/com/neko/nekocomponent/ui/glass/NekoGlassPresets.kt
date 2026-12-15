@@ -69,4 +69,14 @@ object NekoGlassPresets {
         shadowRadius = 9.dp,
         shadowDrop = 2.dp,
     )
+
+    /** No bevel: safe for rounded rectangles such as menus and floating panels. */
+    val NekoFrostedPanel = NekoGlassPreset(
+        blur = 10.dp,
+        lightTint = Pearl.copy(alpha = 0.58f),
+        darkTint = Slate.copy(alpha = 0.58f),
+        rimWidth = 1.dp,
+        shadowRadius = 14.dp,
+        shadowDrop = 5.dp,
+    )
 }

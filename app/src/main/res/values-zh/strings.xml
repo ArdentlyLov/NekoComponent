@@ -86,4 +86,10 @@
     <string name="data_storage_cache_management">缓存管理</string>
     <string name="data_storage_clear_cache">清理缓存</string>
     <string name="data_storage_clear_cache_unavailable">暂不支持清理缓存</string>
+
+    <!-- track row menu -->
+    <string name="track_more">更多</string>
+    <string name="track_menu_play_next">下一首播放</string>
+    <string name="track_menu_add_to_playlist">添加到歌单</string>
+    <string name="track_menu_remove_from_playlist">从歌单移除</string>
 </resources>
