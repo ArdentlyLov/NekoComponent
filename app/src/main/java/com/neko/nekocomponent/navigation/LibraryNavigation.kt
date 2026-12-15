@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import com.neko.nekocomponent.screens.mylikePlaylist.MyLikePlaylistScreen
 import com.neko.nekocomponent.screens.playlist.PlaylistScreen
 import com.neko.nekocomponent.screens.setting.SettingScreen
 import com.neko.nekocomponent.ui.transition.SlideOverPageTransition
@@ -14,6 +15,7 @@ import com.neko.nekocomponent.ui.transition.SlideOverPageTransition
 internal enum class LibraryDestination {
     FAVORITE,
     SETTINGS,
+    MYLIKEPLAYLIST,
 }
 
 @Composable
@@ -44,6 +46,10 @@ internal fun LibraryNavigation(
                 onBackClick = onBack,
                 onPlayAll = {},
                 onTrackClick = {},
+            )
+
+            LibraryDestination.MYLIKEPLAYLIST -> MyLikePlaylistScreen(
+                onBackClick = onBack,
             )
         }
     }

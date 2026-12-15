@@ -54,6 +54,7 @@ internal fun LibraryScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
     onBackClick: () -> Unit = {},
+    onMyLikeClick: () -> Unit = {},
 ){
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
@@ -106,7 +107,7 @@ internal fun LibraryScreen(
                         NekoListLinkRow(
                             iconLeft = Icons.Filled.Favorite,
                             title = stringResource(R.string.nav_library_user_my_like),
-                            onClick = { /* todo */ },
+                            onClick = onMyLikeClick,
                         )
                         NekoListDivider()
                         NekoListLinkRow(

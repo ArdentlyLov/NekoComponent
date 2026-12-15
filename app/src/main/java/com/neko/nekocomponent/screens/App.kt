@@ -123,6 +123,7 @@ private fun AppPage(destination: AppDestinations) {
         AppDestinations.LIBRARY -> LibraryNavigation { onNavigate ->
             LibraryScreen(
                 onSettingsClick = { onNavigate(LibraryDestination.SETTINGS) },
+                onMyLikeClick = { onNavigate(LibraryDestination.MYLIKEPLAYLIST) },
             )
         }
     }
