@@ -24,8 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 
@@ -45,6 +45,7 @@ fun NekoListDivider(alignEndToChevron: Boolean = true) {
 
 @Composable
 fun NekoListRow(
+    iconLeft: ImageVector? = null,
     title: String,
     modifier: Modifier,
     trailingContent: @Composable () -> Unit,
@@ -62,6 +63,14 @@ fun NekoListRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NekoDesign.spacing.medium),
     ) {
+        if (iconLeft != null) {
+            Icon(
+                imageVector = iconLeft,
+                contentDescription = null,
+                tint = NekoDesign.colors.onSurfaceVariant,
+                modifier = Modifier.size(listChevronSize),
+            )
+        }
         Text(
             text = title,
             modifier = Modifier.weight(1f),
@@ -74,14 +83,16 @@ fun NekoListRow(
 
 @Composable
 fun NekoListLinkRow(
+    iconLeft: ImageVector? = null,
     title: String,
     onClick: () -> Unit,
 ) {
-    NekoListLinkRow(title, Modifier.clickable(onClick = onClick))
+    NekoListLinkArrowRightRow(iconLeft, title, Modifier.clickable(onClick = onClick))
 }
 
 @Composable
 internal fun NekoNavigationLinkRow(
+    iconLeft: ImageVector? = null,
     title: String,
     onClick: () -> Unit,
 ) {
@@ -90,7 +101,8 @@ internal fun NekoNavigationLinkRow(
     val pressedColor = NekoDesign.colors.onSurface.copy(alpha = 0.10f)
 
     // Navigation already animates on release; keep press feedback to a single rectangle.
-    NekoListLinkRow(
+    NekoListLinkArrowRightRow(
+        iconLeft,
         title,
         Modifier
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
@@ -102,8 +114,8 @@ internal fun NekoNavigationLinkRow(
 }
 
 @Composable
-private fun NekoListLinkRow(title: String, modifier: Modifier) {
-    NekoListRow(title, modifier) {
+private fun NekoListLinkArrowRightRow(iconLeft: ImageVector? = null, title: String, modifier: Modifier) {
+    NekoListRow(iconLeft, title, modifier) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
@@ -158,7 +170,7 @@ fun NekoListLinkColumn(
     NekoListColumn(title, subTitle, modifier.clickable(onClick = onClick)) {
         if (trailingContent != null) {
             trailingContent()
-        }else{
+        } else {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,

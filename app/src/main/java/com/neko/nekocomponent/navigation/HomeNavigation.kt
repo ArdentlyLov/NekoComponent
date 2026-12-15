@@ -16,8 +16,6 @@ internal enum class HomeDestination {
     SETTINGS,
 }
 
-
-
 @Composable
 internal fun HomeNavigation(
     mainContent: @Composable (onNavigate: (HomeDestination) -> Unit) -> Unit,

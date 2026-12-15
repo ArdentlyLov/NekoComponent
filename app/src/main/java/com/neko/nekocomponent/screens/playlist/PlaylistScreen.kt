@@ -1,5 +1,7 @@
 package com.neko.nekocomponent.screens.playlist
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -12,6 +14,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -43,7 +46,8 @@ import dev.chrisbanes.haze.hazeSource
 
 @Composable
 internal fun PlaylistScreen(
-    playlistName: String = "AdazakuraLov 喜欢的音乐",
+    playlistName: String = "Userlike 喜欢的音乐",
+    playlistDescription: String? = null,
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit = {},
     onShuffleClick: () -> Unit = {},
@@ -93,7 +97,29 @@ internal fun PlaylistScreen(
                         coverColor = coverColor
                     )
 
-                    NekoActionButton(onPlayAll = onPlayAll, onShuffleClick = onShuffleClick, onAddClick = onAddClick )
+                    NekoActionButton(
+                        onPlayAll = onPlayAll,
+                        onShuffleClick = onShuffleClick,
+                        onAddClick = onAddClick
+                    )
+
+                    if (playlistDescription != null) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    horizontal = NekoDesign.spacing.cardInset,
+                                    vertical = NekoDesign.spacing.small
+                                ),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            Text(
+                                text = playlistDescription.toString(),
+                                fontSize = 14.sp,
+                                color = NekoDesign.colors.onSurfaceVariant.copy(alpha = 0.6f),
+                            )
+                        }
+                    }
                 }
             }
 
@@ -136,11 +162,15 @@ internal fun PlaylistScreen(
 
         NekoCollapsingTopBarTitle(
             text = playlistName,
-            textStyle = NekoDesign.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 28.sp,),
+            textStyle = NekoDesign.typography.titleLarge.copy(
+                fontSize = 20.sp,
+                lineHeight = 28.sp,
+            ),
             progress = titleProgress,
             topInset = topInset,
             headerHeight = headerHeight,
             onBackClick = onBackClick,
+            onTrailingClick = onShuffleClick,
             backButtonBackdrop = backButtonBackdrop,
         )
     }
