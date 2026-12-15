@@ -1,6 +1,7 @@
 package com.neko.nekocomponent.ui.glass
 
 import android.os.Build
+import android.view.View
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -26,11 +27,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
@@ -53,16 +55,19 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterIsInstance
 
 /**
- * Paint a circular or capsule glass surface. Place it after, not inside, its source.
- * The foreground is drawn separately and never enters the optical pass.
+ * Paint a glass surface over a background recorded with [nekoGlassSource]. Place it after, not
+ * inside, its source. The foreground is drawn separately and never enters the optical pass.
+ * [shape] defaults to a circle/capsule; pass a rounded rectangle for panels and menus.
  */
 @Composable
 fun Modifier.nekoGlass(
     backdrop: NekoGlassBackdrop? = null,
     preset: NekoGlassPreset = NekoGlassPresets.NekoClear,
     darkTheme: Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f,
+    shape: Shape = CircleShape,
 ): Modifier {
-    val source = backdrop?.takeIf { it.view === LocalView.current }
+    val source = backdrop
+    val view = LocalView.current
     val window = if (source != null) rememberGraphicsLayer() else null
     val origin = remember(source) { mutableStateOf<Offset?>(null) }
     val locate = if (source == null) Modifier else Modifier.onGloballyPositioned {
@@ -72,24 +77,33 @@ fun Modifier.nekoGlass(
     return this
         .then(locate)
         .dropShadow(
-            shape = CircleShape,
+            shape = shape,
             shadow = Shadow(
                 radius = preset.shadowRadius,
                 offset = DpOffset(0.dp, preset.shadowDrop),
                 color = NekoGlassPresets.shadowColor(darkTheme),
             ),
         )
-        .clip(CircleShape)
-        .nekoOpticalSurface(window, source, { origin.value }, preset, tint, darkTheme)
+        .clip(shape)
+        .nekoOpticalSurface(window, source, view, { origin.value }, preset, tint, darkTheme, shape)
+}
+
+/** Screen-space position of [view], so a surface in a popup can still sample another window. */
+private fun viewOnScreen(view: View, location: IntArray): Offset {
+    if (!view.isAttachedToWindow) return Offset.Zero
+    view.getLocationOnScreen(location)
+    return Offset(location[0].toFloat(), location[1].toFloat())
 }
 
 private fun Modifier.nekoOpticalSurface(
     window: GraphicsLayer?,
     source: NekoGlassBackdrop?,
+    view: View,
     origin: () -> Offset?,
     preset: NekoGlassPreset,
     tint: Color,
     dark: Boolean,
+    shape: Shape,
 ): Modifier = drawWithCache {
     val blur = preset.blur.toPx()
     val travel = preset.bend?.travel?.toPx() ?: 0f
@@ -111,12 +125,14 @@ private fun Modifier.nekoOpticalSurface(
         end = Offset(size.width * 0.84f, size.height),
     )
     val border = Stroke(width = 2f * preset.rimWidth.toPx())
-    val corner = CornerRadius(size.minDimension / 2f)
+    val outline = shape.createOutline(size, layoutDirection, this)
+    val sourceViewLocation = IntArray(2)
+    val viewLocation = IntArray(2)
 
     onDrawWithContent {
         drawRect(tint.copy(alpha = 1f))
-        val pageStart = source?.origin
-        val glassStart = origin()
+        val pageStart = source?.origin?.plus(viewOnScreen(source.view, sourceViewLocation))
+        val glassStart = origin()?.plus(viewOnScreen(view, viewLocation))
         if (window != null && source != null && pageStart != null && glassStart != null &&
             source.picture.size != IntSize.Zero && !size.isEmpty() &&
             drawContext.canvas.nativeCanvas.isHardwareAccelerated
@@ -128,7 +144,7 @@ private fun Modifier.nekoOpticalSurface(
             translate(-gutter.toFloat(), -gutter.toFloat()) { drawLayer(window) }
             drawRect(tint)
         }
-        drawRoundRect(edge, cornerRadius = corner, style = border)
+        drawOutline(outline, edge, style = border)
         drawContent()
     }
 }

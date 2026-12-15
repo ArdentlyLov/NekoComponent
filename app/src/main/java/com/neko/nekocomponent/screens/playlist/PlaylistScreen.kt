@@ -106,6 +106,7 @@ internal fun PlaylistScreen(
                         track = track,
                         onClick = { onTrackClick(track) },
                         onMoreClick = { onTrackMoreClick(track) },
+                        backdrop = backButtonBackdrop,
                     )
                     if (index != mockTracks.lastIndex) {
                         HorizontalDivider(

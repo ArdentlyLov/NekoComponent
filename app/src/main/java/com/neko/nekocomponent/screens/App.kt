@@ -1,6 +1,5 @@
 package com.neko.nekocomponent.screens
 
-import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -34,15 +33,16 @@ import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.navigation.HomeDestination
 import com.neko.nekocomponent.navigation.HomeNavigation
+import com.neko.nekocomponent.navigation.SearchDestination
+import com.neko.nekocomponent.navigation.SearchNavigation
 import com.neko.nekocomponent.screens.home.HomeScreen
-import com.neko.nekocomponent.ui.catalog.DesignSystemScreen
+import com.neko.nekocomponent.screens.search.SearchScreen
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.glass.NekoGlassBottomNav
 import com.neko.nekocomponent.ui.glass.nekoGlassSource
 import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
-import com.neko.nekocomponent.ui.transition.SlideOverPageTransition
 
 @Composable
 fun App() {
@@ -112,11 +112,11 @@ private fun AppPage(destination: AppDestinations) {
             )
         }
 
-        AppDestinations.FAVORITES, AppDestinations.PROFILE -> Text(
-            text = stringResource(R.string.placeholder_page, stringResource(destination.label)),
-            modifier = topSafeArea.padding(NekoDesign.spacing.pageInset),
-            style = NekoDesign.typography.headlineMedium,
-        )
+        AppDestinations.SEARCH -> SearchNavigation { onNavigate ->
+            SearchScreen(
+                onSettingsClick = { onNavigate(SearchDestination.SETTINGS) },
+            )
+        }
     }
 }
 
@@ -125,8 +125,8 @@ private enum class AppDestinations(
     @get:DrawableRes val icon: Int,
 ) {
     HOME(R.string.nav_home, R.drawable.ic_home),
-    FAVORITES(R.string.nav_favorites, R.drawable.ic_favorite),
-    PROFILE(R.string.nav_profile, R.drawable.ic_account_box),
+    SEARCH(R.string.nav_search, R.drawable.ic_favorite),
+//    PROFILE(R.string.nav_profile, R.drawable.ic_account_box),
 }
 
 @PreviewScreenSizes

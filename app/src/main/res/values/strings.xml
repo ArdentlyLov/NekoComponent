@@ -79,5 +79,10 @@
     <string name="nav_playlist_track_count">%1$d tracks, about %2$d min</string>
     <string name="nav_playlist_media_header_track_count">%1$d Tracks · PLAYLIST</string>
     <string name="nav_playlist_player">Player</string>
+    <string name="track_more">More</string>
+    <string name="track_menu_play_next">Play next</string>
+    <string name="track_menu_add_to_playlist">Add to playlist</string>
+    <string name="track_menu_remove_from_playlist">Remove from playlist</string>
+    <string name="nav_search">Search</string>
 
 </resources>
