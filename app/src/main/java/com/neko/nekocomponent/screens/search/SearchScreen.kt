@@ -26,6 +26,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,6 +36,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -49,16 +51,20 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.screens.playlist.PlaylistTrack
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
+import com.neko.nekocomponent.ui.designsystem.components.NekoDataLoading
 import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
 import com.neko.nekocomponent.ui.designsystem.components.NekoSearchField
+import com.neko.nekocomponent.ui.designsystem.components.NekoTrackRow
 import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
 import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
 import com.neko.nekocomponent.ui.glass.nekoGlassSource
@@ -68,6 +74,20 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeSource
+import kotlinx.coroutines.delay
+
+// search result viewmodel from PlaylistTrack mock data
+internal typealias SearchResult = PlaylistTrack
+
+private object SearchRepository {
+    suspend fun search(query: String): List<SearchResult> {
+        delay(timeMillis = 200)
+        val q = query.trim().lowercase()
+        return SearchMockData.filter {
+            it.title.lowercase().contains(q) || (it.artist.lowercase().contains(q))
+        }
+    }
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -76,13 +96,12 @@ internal fun SearchScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
     onBackClick: () -> Unit = {},
-){
+) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
     val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
     val topInset = safeDrawing.calculateTopPadding()
     val headerHeight = topInset + 64.dp
-    val typography = NekoDesign.typography
 
     val backButtonBackdrop = rememberNekoGlassBackdrop()
     val listState = rememberLazyListState()
@@ -93,7 +112,10 @@ internal fun SearchScreen(
             listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
         }
     }
-    var autoUpdateApp by remember { mutableStateOf(false) }
+
+    var query by remember { mutableStateOf("") }
+    var results by remember { mutableStateOf<List<SearchResult>>(emptyList()) }
+    var isSearching by remember { mutableStateOf(false) }
 
     val searchHistory = remember {
         mutableStateListOf(
@@ -106,12 +128,26 @@ internal fun SearchScreen(
             "防抖 debounce",
         )
     }
+
     fun recordHistory(text: String) {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return
         searchHistory.remove(trimmed)
         searchHistory.add(0, trimmed)
         if (searchHistory.size > 10) searchHistory.removeAt(searchHistory.lastIndex)
+    }
+
+    LaunchedEffect(query) {
+        val q = query.trim()
+        if (q.isEmpty()) {
+            results = emptyList()
+            isSearching = false
+            return@LaunchedEffect
+        }
+        isSearching = true
+        delay(timeMillis = 300L)
+        results = SearchRepository.search(q)
+        isSearching = false
     }
 
     NekoCollapsingTitleLayout(
@@ -143,16 +179,15 @@ internal fun SearchScreen(
         ) {
             item(key = "search_header") {
                 Column(
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
                         .padding(horizontal = spacing.pageInset),
                     verticalArrangement = Arrangement.spacedBy(spacing.large),
-                    ) {
+                ) {
                     NekoCollapsingLargeTitle(
                         text = stringResource(R.string.nav_search),
                         progress = titleProgress
                     )
-                    var query by remember { mutableStateOf("") }
-
                     NekoSearchField(
                         query = query,
                         onQueryChange = { query = it },
@@ -162,38 +197,64 @@ internal fun SearchScreen(
             }
             item(key = "search_content") {
                 Column(
-                    modifier = contentHeightModifier.fillMaxWidth().padding(top = 18.dp),
+                    modifier = contentHeightModifier
+                        .fillMaxWidth()
+                        .padding(top = 18.dp),
                     verticalArrangement = Arrangement.spacedBy(spacing.large),
                 ) {
-                    var query by remember { mutableStateOf("") }
-
-                    if (searchHistory.isNotEmpty()) {
-                        SearchHistorySection(
-                            history = searchHistory,
-                            onPick = {
-                                query = it
-                                recordHistory(it)
-                            },
-                            onClear = { searchHistory.clear() },
-                        )
+                    when {
+                        query.isBlank() -> {
+                            if (searchHistory.isNotEmpty()) {
+                                SearchHistorySection(
+                                    history = searchHistory,
+                                    onPick = {
+                                        query = it
+                                        recordHistory(it)
+                                    },
+                                    onClear = { searchHistory.clear() },
+                                )
+                            }
+                        }
+                        isSearching -> {
+                            NekoDataLoading()
+                        }
+                        results.isEmpty() -> {
+                            SearchEmptyResult(query = query)
+                        }
+                        else -> {
+                            SearchResultHeader(count = results.size)
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                results.forEachIndexed { index, track ->
+                                    NekoTrackRow(
+                                        track = track,
+                                        onClick = { },
+                                        onMoreClick = { },
+                                    )
+                                    if (index != results.lastIndex) {
+                                        HorizontalDivider(
+                                            modifier = Modifier.padding(start = 54.dp, end = 20.dp),
+                                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
 
-        if (isScrolled) {
-            NekoProgressiveHazeTopBar(
-                hazeState = hazeState,
-                isScrolled = true,
-                height = headerHeight,
-                showBackground = false,
-                hazeStyle = HazeStyle(
-                    backgroundColor = colors.background,
-                    tint = HazeTint(colors.background.copy(alpha = 0.30f)),
-                    blurRadius = 24.dp,
-                ),
-            )
-        }
+        NekoProgressiveHazeTopBar(
+            hazeState = hazeState,
+            isScrolled = true,
+            height = headerHeight,
+            showBackground = false,
+            hazeStyle = HazeStyle(
+                backgroundColor = colors.background,
+                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                blurRadius = 24.dp,
+            ),
+        )
 
         NekoCollapsingTopBarTitle(
             text = stringResource(R.string.nav_search),
@@ -212,7 +273,11 @@ private fun SearchHistorySection(
     onClear: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxWidth().fillMaxWidth()) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .fillMaxWidth()
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -238,7 +303,10 @@ private fun SearchHistorySection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onPick(item) }
-                    .padding(vertical = NekoDesign.spacing.medium, horizontal = NekoDesign.spacing.pageInset),
+                    .padding(
+                        vertical = NekoDesign.spacing.medium,
+                        horizontal = NekoDesign.spacing.pageInset
+                    ),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
@@ -265,6 +333,42 @@ private fun SearchHistorySection(
             }
         }
     }
+}
+
+@Composable
+private fun SearchEmptyResult(query: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 32.dp, vertical = 48.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = "没有找到与“$query”相关的结果",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = "换个关键词试试",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun SearchResultHeader(count: Int, modifier: Modifier = Modifier) {
+    Text(
+        text = "找到 $count 条结果",
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.padding(
+            horizontal = NekoDesign.spacing.pageInset,
+            vertical = 4.dp,
+        ),
+    )
 }
 
 @PreviewLightDark

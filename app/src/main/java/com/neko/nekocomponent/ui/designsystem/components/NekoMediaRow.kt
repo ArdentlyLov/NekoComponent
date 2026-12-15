@@ -214,11 +214,11 @@ private fun PlayListScreenPreview() {
     NekoComponentTheme(dynamicColor = false) {
         Surface(color = NekoDesign.colors.background) {
             // solo
-//            NekoTrackRow(
-//                track = fakeTracks.first(),
-//                onClick = {},
-//                onMoreClick = {},
-//            )
+            NekoTrackRow(
+                track = fakeTracks.first(),
+                onClick = {},
+                onMoreClick = {},
+            )
 
             // foreach
             Column{
