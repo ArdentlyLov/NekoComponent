@@ -84,5 +84,10 @@
     <string name="track_menu_add_to_playlist">Add to playlist</string>
     <string name="track_menu_remove_from_playlist">Remove from playlist</string>
     <string name="nav_search">Search</string>
+    <string name="nav_search_recent">Recent</string>
+    <string name="nav_search_clean">Clean</string>
+    <string name="nav_search_no_find_query">No results found for \"%1$d\"</string>
+    <string name="nav_search_no_find_keyword">No matches found. Try a different keyword.</string>
+    <string name="nav_search_find_count_results">Count results</string>
 
 </resources>
