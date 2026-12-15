@@ -79,7 +79,7 @@ internal data class FollowedArtist(
     val verified: Boolean = false,
 )
 
-private val mockArtists = listOf(
+internal val mockArtists = listOf(
     FollowedArtist("1", "Haruka Nakamura", "Ambient", 42, Color(0xFF7C8CFF), verified = true),
     FollowedArtist("2", "Neko Waves", "Electronic", 28, Color(0xFF6C5CE7)),
     FollowedArtist("3", "Luna Park", "Dream pop", 23, Color(0xFF00B894)),
@@ -222,19 +222,17 @@ internal fun ArtistsScreen(
             }
         }
 
-        if (isScrolled) {
-            NekoProgressiveHazeTopBar(
-                hazeState = hazeState,
-                isScrolled = true,
-                height = headerHeight,
-                showBackground = false,
-                hazeStyle = HazeStyle(
-                    backgroundColor = colors.background,
-                    tint = HazeTint(colors.background.copy(alpha = 0.30f)),
-                    blurRadius = 24.dp,
-                ),
-            )
-        }
+        NekoProgressiveHazeTopBar(
+            hazeState = hazeState,
+            isScrolled = true,
+            height = headerHeight,
+            showBackground = false,
+            hazeStyle = HazeStyle(
+                backgroundColor = colors.background,
+                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                blurRadius = 24.dp,
+            ),
+        )
 
         NekoCollapsingTopBarTitle(
             text = stringResource(R.string.nav_library_followed_artists),
@@ -341,7 +339,7 @@ private fun ArtistAvatar(artist: FollowedArtist) {
     }
 }
 
-private fun artistInitials(name: String): String =
+internal fun artistInitials(name: String): String =
     name.split(' ')
         .filter { it.isNotBlank() }
         .take(2)

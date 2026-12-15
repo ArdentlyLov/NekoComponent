@@ -139,8 +139,8 @@ private enum class AppDestinations(
     @get:DrawableRes val icon: Int,
 ) {
     HOME(R.string.nav_home, R.drawable.ic_home),
+    LIBRARY(R.string.nav_library, R.drawable.ic_favorite),
     SEARCH(R.string.nav_search, R.drawable.ic_favorite),
-    LIBRARY(R.string.nav_library, R.drawable.ic_favorite)
 }
 
 @PreviewScreenSizes

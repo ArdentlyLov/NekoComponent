@@ -76,9 +76,12 @@ internal fun LibraryNavigation(
                 onBackClick = onBack,
             )
 
-            LibraryDestination.FOLLOWED_ARTISTS -> ArtistsScreen(
-                onBackClick = onBack,
-            )
+            LibraryDestination.FOLLOWED_ARTISTS -> ArtistsNavigation { onArtistClick ->
+                ArtistsScreen(
+                    onBackClick = onBack,
+                    onArtistClick = onArtistClick,
+                )
+            }
 
             LibraryDestination.ONLINE_PLAYLIST -> OnlinePlaylistScreen(
                 onBackClick = onBack,

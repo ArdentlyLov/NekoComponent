@@ -138,4 +138,18 @@
     <string name="online_playlist_count">Curated picks · %1$d playlists</string>
     <string name="online_playlist_meta">%1$d tracks · %2$s plays</string>
 
+    <!-- artist details page -->
+    <string name="artist_details_stats">%1$d songs · %2$d albums</string>
+    <string name="artist_details_popular">Popular songs</string>
+    <string name="artist_details_albums">Albums</string>
+    <string name="artist_details_all_songs">All songs</string>
+    <string name="artist_details_latest_release">Latest release</string>
+    <string name="artist_details_latest_date">Dec 10, 2026</string>
+    <string name="artist_details_latest_title">%1$s</string>
+    <string name="artist_details_single_count">%1$d song</string>
+    <string name="artist_details_share">Share</string>
+    <string name="artist_details_info">Info</string>
+    <string name="artist_details_play">Play</string>
+    <string name="artist_details_favorite">Favorite</string>
+
 </resources>
