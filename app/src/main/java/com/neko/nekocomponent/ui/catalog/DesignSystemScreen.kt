@@ -1,106 +1,100 @@
 package com.neko.nekocomponent.ui.catalog
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
-import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
+import com.neko.nekocomponent.screens.library.LibraryScreen
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
-import com.neko.nekocomponent.ui.designsystem.components.NekoCard
+import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
+import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
+import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
+import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
+import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
+import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
 import com.neko.nekocomponent.ui.theme.NekoComponentTheme
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
+import dev.chrisbanes.haze.HazeTint
 
 @Composable
-fun DesignSystemScreen(modifier: Modifier = Modifier) {
+internal fun MobileScreen(
+    modifier: Modifier = Modifier,
+    hazeState: HazeState = remember { HazeState() },
+    onBackClick: () -> Unit = {},
+){
     val spacing = NekoDesign.spacing
-    val motion = NekoDesign.motion
-    var expanded by rememberSaveable { mutableStateOf(false) }
+    val colors = NekoDesign.colors
+    val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
+    val topInset = safeDrawing.calculateTopPadding()
+    val headerHeight = topInset + 64.dp
+    val typography = NekoDesign.typography
 
-    Column(
+    // Record only the list, not the Haze overlay or the button that samples it.
+    val backButtonBackdrop = rememberNekoGlassBackdrop()
+    val listState = rememberLazyListState()
+    val overscroll = rememberOverscroll(listState)
+
+    val isScrolled by remember(listState) {
+        derivedStateOf {
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+        }
+    }
+
+    NekoCollapsingTitleLayout(
+        listState = listState,
+        headerHeight = headerHeight,
+        bottomInset = safeDrawing.calculateBottomPadding(),
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(spacing.pageInset)
-            .padding(bottom = LocalFloatingNavClearance.current),
-        verticalArrangement = Arrangement.spacedBy(spacing.large),
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(spacing.small)) {
-            Text(
-                text = stringResource(R.string.design_title),
-                style = NekoDesign.typography.headlineMedium,
-            )
-            Text(
-                text = stringResource(R.string.design_intro),
-                style = NekoDesign.typography.bodyMedium,
-                color = NekoDesign.colors.onSurfaceVariant,
-            )
-        }
+            .clipToBounds()
+            .trackOverscrollTouch(overscroll)
+            .nestedScroll(overscroll),
+    ) { titleProgress, contentPadding, contentHeightModifier ->
 
-        NekoCard(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.design_card_title),
-                style = NekoDesign.typography.titleMedium,
-            )
-            Text(
-                text = stringResource(R.string.design_card_description),
-                style = NekoDesign.typography.bodyMedium,
-            )
-            Column {
-                FilledTonalButton(onClick = { expanded = !expanded }) {
-                    Text(
-                        stringResource(
-                            if (expanded) R.string.design_hide_details else R.string.design_show_details,
-                        ),
-                    )
-                }
-                AnimatedVisibility(
-                    visible = expanded,
-                    enter = expandVertically(
-                        animationSpec = motion.contentEnter(),
-                        expandFrom = Alignment.Top,
-                    ) + fadeIn(animationSpec = motion.contentEnter()),
-                    exit = shrinkVertically(
-                        animationSpec = motion.contentExit(),
-                        shrinkTowards = Alignment.Top,
-                    ) + fadeOut(animationSpec = motion.contentExit()),
-                ) {
-                    Text(
-                        text = stringResource(R.string.design_card_details),
-                        modifier = Modifier.padding(top = spacing.small),
-                        style = NekoDesign.typography.bodyMedium,
-                    )
-                }
-            }
-        }
+
+        NekoProgressiveHazeTopBar(
+            hazeState = hazeState,
+            isScrolled = true,
+            height = headerHeight,
+            showBackground = false,
+            hazeStyle = HazeStyle(
+                backgroundColor = colors.background,
+                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                blurRadius = 24.dp,
+            ),
+        )
+
+        NekoCollapsingTopBarTitle(
+            text = stringResource(R.string.nav_about),
+            progress = titleProgress,
+            topInset = topInset,
+            headerHeight = headerHeight,
+            onBackClick = onBackClick,
+            backButtonBackdrop = backButtonBackdrop,
+        )
     }
 }
 
 @PreviewLightDark
 @Composable
-private fun DesignSystemScreenPreview() {
+private fun LibraryScreenPreview() {
     NekoComponentTheme(dynamicColor = false) {
-        Surface {
-            DesignSystemScreen()
+        Surface(color = NekoDesign.colors.background) {
+            LibraryScreen()
         }
     }
 }

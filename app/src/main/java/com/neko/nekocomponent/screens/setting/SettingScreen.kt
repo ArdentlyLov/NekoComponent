@@ -131,7 +131,7 @@ internal fun SettingScreen(
                         )
                         NekoListDivider()
                         NekoNavigationLinkRow(
-                            stringResource(R.string.setting_storage),
+                            title = stringResource(R.string.setting_storage),
                             onClick = { onNavigate(SettingsDestination.DATASTORAGE)}
                         )
                         NekoListDivider()

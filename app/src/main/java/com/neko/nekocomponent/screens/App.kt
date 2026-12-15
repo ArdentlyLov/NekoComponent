@@ -33,9 +33,12 @@ import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.navigation.HomeDestination
 import com.neko.nekocomponent.navigation.HomeNavigation
+import com.neko.nekocomponent.navigation.LibraryDestination
+import com.neko.nekocomponent.navigation.LibraryNavigation
 import com.neko.nekocomponent.navigation.SearchDestination
 import com.neko.nekocomponent.navigation.SearchNavigation
 import com.neko.nekocomponent.screens.home.HomeScreen
+import com.neko.nekocomponent.screens.library.LibraryScreen
 import com.neko.nekocomponent.screens.search.SearchScreen
 import com.neko.nekocomponent.ui.designsystem.LocalFloatingNavClearance
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
@@ -104,7 +107,6 @@ private fun AppPage(destination: AppDestinations) {
     )
 
     when (destination) {
-
         AppDestinations.HOME -> HomeNavigation { onNavigate ->
             HomeScreen(
                 onSettingsClick = { onNavigate(HomeDestination.SETTINGS) },
@@ -117,6 +119,12 @@ private fun AppPage(destination: AppDestinations) {
                 onSettingsClick = { onNavigate(SearchDestination.SETTINGS) },
             )
         }
+
+        AppDestinations.LIBRARY -> LibraryNavigation { onNavigate ->
+            LibraryScreen(
+                onSettingsClick = { onNavigate(LibraryDestination.SETTINGS) },
+            )
+        }
     }
 }
 
@@ -126,7 +134,7 @@ private enum class AppDestinations(
 ) {
     HOME(R.string.nav_home, R.drawable.ic_home),
     SEARCH(R.string.nav_search, R.drawable.ic_favorite),
-//    PROFILE(R.string.nav_profile, R.drawable.ic_account_box),
+    LIBRARY(R.string.nav_library, R.drawable.ic_favorite)
 }
 
 @PreviewScreenSizes

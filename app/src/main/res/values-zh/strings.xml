@@ -77,6 +77,17 @@
     <string name="nav_search_no_find_keyword">换个关键词试试</string>
     <string name="nav_search_find_count_results">找到 %1$d 条结果</string>
 
+    <!-- search page -->
+    <string name="nav_library">资料库</string>
+    <string name="nav_library_user_title">Misaki 喜欢的音乐</string>
+    <string name="nav_library_user_my_like">我喜欢的音乐</string>
+    <string name="nav_library_recently_played">最近播放</string>
+    <string name="nav_library_followed_artists">关注艺人</string>
+    <string name="nav_library_online_playlists">在线歌单</string>
+    <string name="nav_library_daily_recommendations">每日推荐</string>
+    <string name="nav_library_private_radar">私人雷达</string>
+    <string name="nav_library_roaming_mode">漫游模式</string>
+
     <!-- about page -->
     <string name="nav_about">关于</string>
     <string name="about_software_info">软件信息</string>
