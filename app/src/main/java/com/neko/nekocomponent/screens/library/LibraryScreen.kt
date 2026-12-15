@@ -55,6 +55,12 @@ internal fun LibraryScreen(
     hazeState: HazeState = remember { HazeState() },
     onBackClick: () -> Unit = {},
     onMyLikeClick: () -> Unit = {},
+    onPrivateRadarClick: () -> Unit = {},
+    onDailyRecomClick: () -> Unit = {},
+    onRecentlyPlayedClick: () -> Unit = {},
+    onFollowedArtistsClick: () -> Unit = {},
+    onOnlinePlaylistClick: () -> Unit = {},
+    onRoamingModeClick: () -> Unit = {},
 ){
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
@@ -113,37 +119,37 @@ internal fun LibraryScreen(
                         NekoListLinkRow(
                             iconLeft = Icons.Filled.History,
                             title = stringResource(R.string.nav_library_recently_played),
-                            onClick = { /* todo */ },
+                            onClick = onRecentlyPlayedClick,
                         )
                         NekoListDivider()
                         NekoListLinkRow(
                             iconLeft = Icons.Filled.Person,
                             title = stringResource(R.string.nav_library_followed_artists),
-                            onClick = { /* todo */ },
+                            onClick = onFollowedArtistsClick,
                         )
                         NekoListDivider()
                         NekoListLinkRow(
                             iconLeft = Icons.Filled.QueueMusic,
                             title = stringResource(R.string.nav_library_online_playlists),
-                            onClick = { /* todo */ },
+                            onClick = onOnlinePlaylistClick,
                         )
                         NekoListDivider()
                         NekoListLinkRow(
                             iconLeft = Icons.Filled.Today,
                             title = stringResource(R.string.nav_library_daily_recommendations),
-                            onClick = { /* todo */ },
+                            onClick = onDailyRecomClick,
                         )
                         NekoListDivider()
                         NekoListLinkRow(
                             iconLeft = Icons.Filled.Radar,
                             title = stringResource(R.string.nav_library_private_radar),
-                            onClick = { /* todo */ },
+                            onClick = onPrivateRadarClick,
                         )
                         NekoListDivider()
                         NekoListLinkRow(
                             iconLeft = Icons.Filled.TravelExplore,
                             title = stringResource(R.string.nav_library_roaming_mode),
-                            onClick = { /* todo */ },
+                            onClick = onRoamingModeClick,
                         )
                     }
                 }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -23,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -37,12 +39,17 @@ import com.neko.nekocomponent.ui.theme.NekoComponentTheme
 fun NekoCard(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(NekoDesign.spacing.cardInset),
+    containerColor: Color = CardDefaults.cardColors().containerColor,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val spacing = NekoDesign.spacing
     Card(
         modifier = modifier,
         shape = NekoDesign.shapes.medium,
+        colors = CardDefaults.cardColors(
+            containerColor = containerColor,
+            contentColor = NekoDesign.colors.onSurface,
+        ),
     ) {
         Column(
             modifier = Modifier.padding(contentPadding),
@@ -81,6 +88,7 @@ fun NekoSectionCard(
     iconSize: Int = 24,
     onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(0.dp),
+    containerColor: Color = CardDefaults.cardColors().containerColor,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val spacing = NekoDesign.spacing
@@ -116,7 +124,11 @@ fun NekoSectionCard(
             }
         }
 
-        NekoCard(modifier = Modifier.fillMaxWidth(), contentPadding = contentPadding) {
+        NekoCard(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = contentPadding,
+            containerColor = containerColor,
+        ) {
             Column(content = content)
         }
     }

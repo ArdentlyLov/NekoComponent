@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -123,7 +122,13 @@ private fun AppPage(destination: AppDestinations) {
         AppDestinations.LIBRARY -> LibraryNavigation { onNavigate ->
             LibraryScreen(
                 onSettingsClick = { onNavigate(LibraryDestination.SETTINGS) },
-                onMyLikeClick = { onNavigate(LibraryDestination.MYLIKEPLAYLIST) },
+                onMyLikeClick = { onNavigate(LibraryDestination.MY_LIKE_PLAYLIST) },
+                onPrivateRadarClick = { onNavigate(LibraryDestination.PRIVATE_RADAR) },
+                onDailyRecomClick = { onNavigate(LibraryDestination.DAILY_RECOM) },
+                onRecentlyPlayedClick = { onNavigate(LibraryDestination.RECENTLY_PLAYED) },
+                onFollowedArtistsClick = { onNavigate(LibraryDestination.FOLLOWED_ARTISTS) },
+                onOnlinePlaylistClick = { onNavigate(LibraryDestination.ONLINE_PLAYLIST) },
+                onRoamingModeClick = { onNavigate(LibraryDestination.ROAMING_MODE) },
             )
         }
     }
@@ -134,8 +139,8 @@ private enum class AppDestinations(
     @get:DrawableRes val icon: Int,
 ) {
     HOME(R.string.nav_home, R.drawable.ic_home),
+    LIBRARY(R.string.nav_library, R.drawable.ic_favorite),
     SEARCH(R.string.nav_search, R.drawable.ic_favorite),
-    LIBRARY(R.string.nav_library, R.drawable.ic_favorite)
 }
 
 @PreviewScreenSizes
