@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,6 +50,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     hazeState: HazeState = remember { HazeState() },
     onSettingsClick: () -> Unit = {},
+    onUserProfileClick: () -> Unit = {},
     onPersonalRadioClick: (() -> Unit)? = null,
 ) {
     val spacing = NekoDesign.spacing
@@ -176,19 +178,17 @@ fun HomeScreen(
             }
         }
 
-        if (isScrolled) {
-            NekoProgressiveHazeTopBar(
-                hazeState = hazeState,
-                isScrolled = true,
-                height = headerHeight,
-                showBackground = false,
-                hazeStyle = HazeStyle(
-                    backgroundColor = colors.background,
-                    tint = HazeTint(colors.background.copy(alpha = 0.30f)),
-                    blurRadius = 24.dp,
-                ),
-            )
-        }
+        NekoProgressiveHazeTopBar(
+            hazeState = hazeState,
+            isScrolled = true,
+            height = headerHeight,
+            showBackground = false,
+            hazeStyle = HazeStyle(
+                backgroundColor = colors.background,
+                tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                blurRadius = 24.dp,
+            ),
+        )
 
         NekoCollapsingTopBarTitle(
             text = stringResource(R.string.nav_home),
@@ -196,6 +196,8 @@ fun HomeScreen(
             topInset = topInset,
             headerHeight = headerHeight,
             trailingIcon = Icons.Filled.MoreVert,
+            onRightClick = onUserProfileClick,
+            onRightIcon = Icons.Default.VerifiedUser,
             onTrailingClick = onSettingsClick,
             trailingContentDescription = "settings",
             backButtonBackdrop = backButtonBackdrop,
