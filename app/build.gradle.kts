@@ -37,6 +37,9 @@ android {
 }
 
 dependencies {
+    // Capturable
+    implementation("dev.shreyaspatil:capturable:2.1.0")
+
     // haze blur
     implementation("dev.chrisbanes.haze:haze:1.7.2")
     implementation("dev.chrisbanes.haze:haze-materials:1.7.2")

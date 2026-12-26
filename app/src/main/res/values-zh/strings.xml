@@ -21,6 +21,10 @@
     <string name="login_qr_content_description">登录二维码</string>
     <string name="login_open_app">打开网易云音乐 App</string>
     <string name="login_save_qr">保存二维码到相册</string>
+    <string name="login_saving_qr">保存中…</string>
+    <string name="login_save_qr_success">图片已保存到相册</string>
+    <string name="login_save_qr_failed">保存失败</string>
+    <string name="login_open_app_not_installed">未安装网易云音乐</string>
     <string name="login_cancel_qr">取消扫码登录</string>
     <string name="login_phone_description">手机号登录暂未开放。</string>
     <string name="login_cookie_description">Cookie 登录暂未开放。</string>
