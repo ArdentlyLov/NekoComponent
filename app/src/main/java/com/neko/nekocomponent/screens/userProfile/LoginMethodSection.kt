@@ -39,7 +39,7 @@ internal enum class LoginMethod(@get:StringRes val labelRes: Int) {
 
 internal object LoginTokens {
     val primary = Color(0xFF3D9BFF)
-
+    val success = Color(0xFF34C759)
     @Composable
     fun cardColor(): Color = NekoDesign.colors.surface.copy(alpha = 0.72f)
 }
@@ -48,9 +48,11 @@ internal object LoginTokens {
 internal fun LoginMethodSection(
     selectedMethod: LoginMethod,
     onMethodSelected: (LoginMethod) -> Unit,
+    qrState: QrLoginUiState,
     isSavingQr: Boolean,
     captureController: CaptureController,
     onSaveQrClick: () -> Unit,
+    onRefreshQrClick: () -> Unit,
     onOpenAppClick: () -> Unit,
     onCancelQrClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -79,9 +81,11 @@ internal fun LoginMethodSection(
 
         when (selectedMethod) {
             LoginMethod.QR -> QrLoginCard(
+                qrState = qrState,
                 captureController = captureController,
                 isSaving = isSavingQr,
                 onSaveQrClick = onSaveQrClick,
+                onRefreshQrClick = onRefreshQrClick,
                 onOpenAppClick = onOpenAppClick,
                 onCancelQrClick = onCancelQrClick,
             )
@@ -161,9 +165,11 @@ private fun LoginMethodSectionPreview() {
             LoginMethodSection(
                 selectedMethod = selectedMethod,
                 onMethodSelected = { selectedMethod = it },
+                qrState = QrLoginUiState.Idle,
                 isSavingQr = false,
                 captureController = rememberCaptureController(),
                 onSaveQrClick = {},
+                onRefreshQrClick = {},
                 onOpenAppClick = {},
                 onCancelQrClick = {},
             )

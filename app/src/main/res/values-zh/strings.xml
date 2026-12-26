@@ -26,6 +26,15 @@
     <string name="login_save_qr_failed">保存失败</string>
     <string name="login_open_app_not_installed">未安装网易云音乐</string>
     <string name="login_cancel_qr">取消扫码登录</string>
+    <string name="login_qr_loading">正在获取二维码…</string>
+    <string name="login_qr_expired">二维码已过期</string>
+    <string name="login_qr_tap_refresh">点击刷新</string>
+    <string name="login_qr_tap_retry">点击重试</string>
+    <string name="login_qr_load_failed">二维码加载失败</string>
+    <string name="login_qr_scanned">已扫描，请在手机上确认</string>
+    <string name="login_qr_success">登录成功</string>
+    <string name="login_qr_success_as">已登录：%1$s</string>
+
     <string name="login_phone_description">手机号登录暂未开放。</string>
     <string name="login_cookie_description">Cookie 登录暂未开放。</string>
 

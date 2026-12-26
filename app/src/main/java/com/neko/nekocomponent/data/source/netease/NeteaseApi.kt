@@ -138,14 +138,21 @@ class NeteaseApi(
         if (cookie.isNotBlank()) auth.saveBodyCookie(cookie)
         return when (response.code) {
             803, 8821 -> QrLoginState.Success
+            802 -> QrLoginState.Scanned
             800 -> QrLoginState.Expired
             else -> QrLoginState.Waiting
         }
     }
 
+    fun clearPendingQrLogin() {
+        pendingUnikey = null
+    }
+
     suspend fun fetchUserProfile(): UserProfile? {
         val response: NeteaseUserProfileResponse = request("/api/w/nuser/account/get", emptyMap())
-        return response.profile?.toUserProfile()
+        val profile = response.profile?.toUserProfile() ?: return null
+        auth.saveUser(profile)
+        return profile
     }
 
     suspend fun logout() {
@@ -176,6 +183,7 @@ class NeteaseApi(
 
 sealed interface QrLoginState {
     data object Waiting : QrLoginState
+    data object Scanned : QrLoginState
     data object Success : QrLoginState
     data object Expired : QrLoginState
 }

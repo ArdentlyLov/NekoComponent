@@ -57,6 +57,12 @@ class NeteaseSource(
 
     fun qrImageUrl(loginUrl: String): String = api.qrLoginQrImageUrl(loginUrl)
 
+    fun clearPendingQrLogin() {
+        api.clearPendingQrLogin()
+    }
+
+    suspend fun fetchUserProfile(): UserProfile? = api.fetchUserProfile()
+
     companion object {
         fun create(context: Context): NeteaseSource {
             val authManager = NeteaseAuthManager(context)

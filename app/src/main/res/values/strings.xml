@@ -167,6 +167,14 @@
     <string name="login_save_qr_failed">Failed to save QR code</string>
     <string name="login_open_app_not_installed">NetEase Cloud Music is not installed</string>
     <string name="login_cancel_qr">Cancel QR login</string>
+    <string name="login_qr_loading">Fetching QR code…</string>
+    <string name="login_qr_expired">QR code expired</string>
+    <string name="login_qr_tap_refresh">Tap to refresh</string>
+    <string name="login_qr_tap_retry">Tap to retry</string>
+    <string name="login_qr_load_failed">Failed to load QR code</string>
+    <string name="login_qr_scanned">Scanned, confirm on your phone</string>
+    <string name="login_qr_success">Signed in</string>
+    <string name="login_qr_success_as">Signed in as %1$s</string>
     <string name="login_phone_description">Phone number login is not available yet.</string>
     <string name="login_cookie_description">Cookie login is not available yet.</string>
 

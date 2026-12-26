@@ -37,6 +37,9 @@ android {
 }
 
 dependencies {
+    // zxing
+    implementation(libs.zxing.core)
+
     // Capturable
     implementation("dev.shreyaspatil:capturable:2.1.0")
 

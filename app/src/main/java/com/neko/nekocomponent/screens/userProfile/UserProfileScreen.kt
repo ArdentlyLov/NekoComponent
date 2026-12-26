@@ -88,6 +88,15 @@ internal fun UserProfileScreen(
         }
     }
 
+    LaunchedEffect(Unit) {
+        stateHolder.startQrSessionIfNeeded()
+    }
+
+    LaunchedEffect(stateHolder.qrSessionId, stateHolder.selectedMethod) {
+        stateHolder.runQrSession()
+    }
+
+
     NekoCollapsingTitleLayout(
         listState = listState,
         headerHeight = headerHeight,
@@ -121,6 +130,7 @@ internal fun UserProfileScreen(
                     LoginMethodSection(
                         selectedMethod = stateHolder.selectedMethod,
                         onMethodSelected = stateHolder::selectMethod,
+                        qrState = stateHolder.qrState,
                         isSavingQr = stateHolder.isSavingQr,
                         captureController = captureController,
                         onSaveQrClick = {
@@ -131,11 +141,15 @@ internal fun UserProfileScreen(
                                 }
                             }
                         },
+                        onRefreshQrClick = stateHolder::startQrSession,
                         onOpenAppClick = {
                             onOpenAppClick()
                             stateHolder.openNeteaseCloudMusic()
                         },
-                        onCancelQrClick = onCancelQrClick,
+                        onCancelQrClick = {
+                            onCancelQrClick()
+                            stateHolder.cancelQrSession()
+                        },
                     )
                 }
             }

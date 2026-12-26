@@ -21,18 +21,23 @@ fun NekoPillButton(
     onClick: () -> Unit,
     containerColor: Color,
     contentColor: Color,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     val spacing = NekoDesign.spacing
 
     Button(
         onClick = onClick,
-        modifier = Modifier
+        enabled = enabled,
+        modifier = modifier
             .fillMaxWidth()
             .height(56.dp),
         shape = CircleShape,
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             contentColor = contentColor,
+            disabledContainerColor = containerColor.copy(alpha = 0.38f),
+            disabledContentColor = contentColor.copy(alpha = 0.6f),
         ),
         contentPadding = PaddingValues(horizontal = spacing.large),
     ) {

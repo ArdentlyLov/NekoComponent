@@ -1,7 +1,9 @@
 package com.neko.nekocomponent.screens.userProfile
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,9 +11,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +26,8 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -33,15 +41,23 @@ import dev.shreyaspatil.capturable.controller.CaptureController
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun QrLoginCard(
+    qrState: QrLoginUiState,
     captureController: CaptureController,
     isSaving: Boolean,
     onSaveQrClick: () -> Unit,
+    onRefreshQrClick: () -> Unit,
     onOpenAppClick: () -> Unit,
     onCancelQrClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
+    val qrBitmap = when (qrState) {
+        is QrLoginUiState.Ready -> qrState.bitmap
+        is QrLoginUiState.Scanned -> qrState.bitmap
+        else -> null
+    }
+    val canSaveQr = isQrSavable(qrState)
 
     NekoCard(
         modifier = modifier.fillMaxWidth(),
@@ -63,7 +79,6 @@ internal fun QrLoginCard(
 
             Box(
                 modifier = Modifier
-                    .capturable(captureController)
                     .widthIn(max = 320.dp)
                     .fillMaxWidth()
                     .aspectRatio(1f)
@@ -76,12 +91,69 @@ internal fun QrLoginCard(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    imageVector = Icons.Filled.QrCode2,
-                    contentDescription = stringResource(R.string.login_qr_content_description),
-                    tint = Color.Black,
-                    modifier = Modifier.fillMaxSize(0.72f),
-                )
+                // capturable 只包二维码本身，遮罩/提示放外层，避免保存到相册时被截进去。
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .capturable(captureController),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (qrBitmap != null) {
+                        Image(
+                            bitmap = qrBitmap.asImageBitmap(),
+                            contentDescription = stringResource(R.string.login_qr_content_description),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(12.dp),
+                            contentScale = ContentScale.Fit,
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Filled.QrCode2,
+                            contentDescription = stringResource(R.string.login_qr_content_description),
+                            tint = Color.Black,
+                            modifier = Modifier.fillMaxSize(0.72f),
+                        )
+                    }
+                }
+
+                when (qrState) {
+                    QrLoginUiState.Idle -> Unit
+                    QrLoginUiState.Loading -> QrStatusOverlay(
+                        containerColor = Color.White,
+                        contentColor = Color.Black,
+                        message = stringResource(R.string.login_qr_loading),
+                        showProgress = true,
+                    )
+                    is QrLoginUiState.Ready -> Unit
+                    is QrLoginUiState.Scanned -> QrStatusOverlay(
+                        containerColor = Color.Black.copy(alpha = 0.62f),
+                        contentColor = Color.White,
+                        message = stringResource(R.string.login_qr_scanned),
+                    )
+                    QrLoginUiState.Expired -> QrStatusOverlay(
+                        containerColor = Color.Black.copy(alpha = 0.62f),
+                        contentColor = Color.White,
+                        message = stringResource(R.string.login_qr_expired),
+                        hint = stringResource(R.string.login_qr_tap_refresh),
+                        onClick = onRefreshQrClick,
+                    )
+                    is QrLoginUiState.Error -> QrStatusOverlay(
+                        containerColor = Color.Black.copy(alpha = 0.62f),
+                        contentColor = Color.White,
+                        message = stringResource(qrState.messageRes),
+                        hint = stringResource(R.string.login_qr_tap_retry),
+                        onClick = onRefreshQrClick,
+                    )
+                    is QrLoginUiState.Success -> QrStatusOverlay(
+                        containerColor = Color.Black.copy(alpha = 0.72f),
+                        contentColor = Color.White,
+                        message = qrState.nickname.takeIf { it.isNotBlank() }
+                            ?.let { stringResource(R.string.login_qr_success_as, it) }
+                            ?: stringResource(R.string.login_qr_success),
+                        showSuccessIcon = true,
+                    )
+                }
             }
 
             Column(
@@ -95,6 +167,7 @@ internal fun QrLoginCard(
                     onClick = onSaveQrClick,
                     containerColor = LoginTokens.primary,
                     contentColor = Color.White,
+                    enabled = canSaveQr,
                 )
                 NekoPillButton(
                     text = stringResource(R.string.login_open_app),
@@ -107,6 +180,66 @@ internal fun QrLoginCard(
                     onClick = onCancelQrClick,
                     containerColor = colors.onSurface.copy(alpha = 0.08f),
                     contentColor = colors.onSurface,
+                )
+            }
+        }
+    }
+}
+
+private fun isQrSavable(state: QrLoginUiState): Boolean =
+    state is QrLoginUiState.Ready || state is QrLoginUiState.Scanned
+
+@Composable
+private fun QrStatusOverlay(
+    containerColor: Color,
+    contentColor: Color,
+    message: String,
+    modifier: Modifier = Modifier,
+    hint: String? = null,
+    showProgress: Boolean = false,
+    showSuccessIcon: Boolean = false,
+    onClick: (() -> Unit)? = null,
+) {
+    val spacing = NekoDesign.spacing
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(containerColor)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(spacing.large),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(spacing.small),
+        ) {
+            if (showProgress) {
+                CircularProgressIndicator(
+                    color = LoginTokens.primary,
+                    strokeWidth = 3.dp,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
+            if (showSuccessIcon) {
+                Icon(
+                    imageVector = Icons.Filled.CheckCircle,
+                    contentDescription = null,
+                    tint = LoginTokens.success,
+                    modifier = Modifier.size(42.dp),
+                )
+            }
+            Text(
+                text = message,
+                style = NekoDesign.typography.bodyMedium,
+                color = contentColor,
+                textAlign = TextAlign.Center,
+            )
+            if (hint != null) {
+                Text(
+                    text = hint,
+                    style = NekoDesign.typography.labelMedium,
+                    color = contentColor.copy(alpha = 0.72f),
+                    textAlign = TextAlign.Center,
                 )
             }
         }

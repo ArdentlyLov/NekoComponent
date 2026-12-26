@@ -49,6 +49,7 @@ internal fun HomeNavigation(
             )
             HomeDestination.USERPROFILE -> UserProfileScreen(
                 onBackClick = onBack,
+                onCancelQrClick = onBack,
             )
         }
     }
