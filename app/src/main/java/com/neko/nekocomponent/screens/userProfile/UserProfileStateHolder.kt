@@ -87,6 +87,9 @@ internal class UserProfileStateHolder(
 
     fun startQrSession() {
         qrSessionId++
+        // Drop the previous unikey before requesting a new one. This keeps a
+        // failed refresh from leaving a stale session available to polling.
+        neteaseSource.clearPendingQrLogin()
         qrState = QrLoginUiState.Loading
     }
 
@@ -148,6 +151,7 @@ internal class UserProfileStateHolder(
                 QrLoginState.Expired -> {
                     if (sessionId == qrSessionId) {
                         qrState = QrLoginUiState.Expired
+                        neteaseSource.clearPendingQrLogin()
                     }
                     return
                 }
@@ -162,6 +166,7 @@ internal class UserProfileStateHolder(
                     }
                     if (sessionId == qrSessionId) {
                         qrState = QrLoginUiState.Success(user?.nickname.orEmpty())
+                        neteaseSource.clearPendingQrLogin()
                         _uiEvents.send(UserProfileUiEvent.ShowMessage(R.string.login_qr_success))
                     }
                     return
