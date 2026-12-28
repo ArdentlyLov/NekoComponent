@@ -1,0 +1,191 @@
+package com.neko.nekocomponent.screens.userProfile
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ExperimentalComposeApi
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
+import com.neko.nekocomponent.R
+import com.neko.nekocomponent.ui.designsystem.NekoDesign
+import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
+import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
+import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
+import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
+import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
+import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
+import com.neko.nekocomponent.ui.glass.nekoGlassSource
+import com.neko.nekocomponent.ui.glass.rememberNekoGlassBackdrop
+import com.neko.nekocomponent.ui.theme.NekoComponentTheme
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.hazeSource
+import dev.shreyaspatil.capturable.controller.rememberCaptureController
+import kotlinx.coroutines.launch
+
+@OptIn(ExperimentalComposeApi::class)
+@Composable
+internal fun UserProfileScreen(
+    modifier: Modifier = Modifier,
+    onBackClick: () -> Unit = {},
+    onUserProfileClick: () -> Unit = {},
+    onOpenAppClick: () -> Unit = {},
+    onSaveQrClick: () -> Unit = {},
+    onCancelQrClick: () -> Unit = {},
+) {
+    val spacing = NekoDesign.spacing
+    val colors = NekoDesign.colors
+    val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
+    val topInset = safeDrawing.calculateTopPadding()
+    val headerHeight = topInset + 64.dp
+
+    val hazeState = remember { HazeState() }
+    val backButtonBackdrop = rememberNekoGlassBackdrop()
+    val listState = rememberLazyListState()
+    val overscroll = rememberOverscroll(listState)
+    val isScrolled by remember(listState) {
+        derivedStateOf {
+            listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
+        }
+    }
+
+    val stateHolder = rememberUserProfileStateHolder()
+    val captureController = rememberCaptureController()
+    val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
+
+    LaunchedEffect(stateHolder) {
+        stateHolder.uiEvents.collect { event ->
+            when (event) {
+                is UserProfileUiEvent.ShowMessage -> Toast.makeText(
+                    context,
+                    event.messageRes,
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        stateHolder.startQrSessionIfNeeded()
+    }
+
+    LaunchedEffect(stateHolder.qrSessionId, stateHolder.selectedMethod) {
+        stateHolder.runQrSession()
+    }
+
+
+    NekoCollapsingTitleLayout(
+        listState = listState,
+        headerHeight = headerHeight,
+        bottomInset = safeDrawing.calculateBottomPadding(),
+        modifier = modifier
+            .fillMaxSize()
+            .clipToBounds()
+            .trackOverscrollTouch(overscroll)
+            .nestedScroll(overscroll),
+    ) { titleProgress, contentPadding, contentHeightModifier ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .nekoGlassSource(backButtonBackdrop)
+                .background(colors.background)
+                .then(if (isScrolled) Modifier.hazeSource(hazeState) else Modifier)
+                .graphicsLayer { translationY = overscroll.translationY },
+            state = listState,
+            overscrollEffect = null,
+            contentPadding = contentPadding,
+        ) {
+            item(key = "login_content") {
+                Column(
+                    modifier = contentHeightModifier,
+                    verticalArrangement = Arrangement.spacedBy(spacing.large),
+                ) {
+                    NekoCollapsingLargeTitle(
+                        text = stringResource(R.string.nav_login),
+                        progress = titleProgress,
+                    )
+                    LoginMethodSection(
+                        selectedMethod = stateHolder.selectedMethod,
+                        onMethodSelected = stateHolder::selectMethod,
+                        qrState = stateHolder.qrState,
+                        isSavingQr = stateHolder.isSavingQr,
+                        captureController = captureController,
+                        onSaveQrClick = {
+                            onSaveQrClick()
+                            coroutineScope.launch {
+                                stateHolder.saveQr {
+                                    captureController.captureAsync().await().asAndroidBitmap()
+                                }
+                            }
+                        },
+                        onRefreshQrClick = stateHolder::startQrSession,
+                        onOpenAppClick = {
+                            onOpenAppClick()
+                            stateHolder.openNeteaseCloudMusic()
+                        },
+                        onCancelQrClick = {
+                            onCancelQrClick()
+                            stateHolder.cancelQrSession()
+                        },
+                    )
+                }
+            }
+        }
+
+        if (isScrolled) {
+            NekoProgressiveHazeTopBar(
+                hazeState = hazeState,
+                isScrolled = true,
+                height = headerHeight,
+                showBackground = false,
+                hazeStyle = HazeStyle(
+                    backgroundColor = colors.background,
+                    tint = HazeTint(colors.background.copy(alpha = 0.30f)),
+                    blurRadius = 24.dp,
+                ),
+            )
+        }
+
+        NekoCollapsingTopBarTitle(
+            text = stringResource(R.string.nav_login),
+            progress = titleProgress,
+            topInset = topInset,
+            headerHeight = headerHeight,
+            onBackClick = onBackClick,
+            backButtonBackdrop = backButtonBackdrop,
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun UserProfileScreenPreview() {
+    NekoComponentTheme(dynamicColor = false) {
+        Surface(color = NekoDesign.colors.background) {
+            UserProfileScreen()
+        }
+    }
+}

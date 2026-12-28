@@ -9,11 +9,13 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import com.neko.nekocomponent.screens.playlist.PlaylistScreen
 import com.neko.nekocomponent.screens.setting.SettingScreen
+import com.neko.nekocomponent.screens.userProfile.UserProfileScreen
 import com.neko.nekocomponent.ui.transition.SlideOverPageTransition
 
 internal enum class HomeDestination {
     PLAYLIST,
     SETTINGS,
+    USERPROFILE,
 }
 
 @Composable
@@ -44,6 +46,10 @@ internal fun HomeNavigation(
                 onBackClick = onBack,
                 onPlayAll = {},
                 onTrackClick = {},
+            )
+            HomeDestination.USERPROFILE -> UserProfileScreen(
+                onBackClick = onBack,
+                onCancelQrClick = onBack,
             )
         }
     }

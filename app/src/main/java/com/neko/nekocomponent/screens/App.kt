@@ -110,6 +110,7 @@ private fun AppPage(destination: AppDestinations) {
             HomeScreen(
                 onSettingsClick = { onNavigate(HomeDestination.SETTINGS) },
                 onPersonalRadioClick = { onNavigate(HomeDestination.PLAYLIST) },
+                onUserProfileClick = { onNavigate(HomeDestination.USERPROFILE)},
             )
         }
 

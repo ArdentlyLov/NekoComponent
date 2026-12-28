@@ -332,7 +332,7 @@ private fun SearchEmptyResult(query: String, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            text = stringResource(R.string.nav_search_clean, query),
+            text = stringResource(R.string.nav_search_no_find_query, query),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
@@ -348,7 +348,7 @@ private fun SearchEmptyResult(query: String, modifier: Modifier = Modifier) {
 @Composable
 private fun SearchResultHeader(count: Int, modifier: Modifier = Modifier) {
     Text(
-        text = stringResource(R.string.nav_search_no_find_keyword, count),
+        text = stringResource(R.string.nav_search_find_count_results, count),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier.padding(

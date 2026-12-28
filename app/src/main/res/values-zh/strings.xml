@@ -11,6 +11,33 @@
     <string name="design_hide_details">收起详情</string>
     <string name="design_card_details">详情按统一的动效设置展开并淡入，收起时淡出。</string>
 
+    <!-- login page -->
+    <string name="nav_login">网易云音乐账号</string>
+    <string name="login_method_title">登录方式</string>
+    <string name="login_method_qr">扫码登录</string>
+    <string name="login_method_phone">手机号</string>
+    <string name="login_method_cookie">Cookie</string>
+    <string name="login_qr_description">使用网易云音乐 App 扫描二维码，确认后返回本页即可完成登录。</string>
+    <string name="login_qr_content_description">登录二维码</string>
+    <string name="login_open_app">打开网易云音乐 App</string>
+    <string name="login_save_qr">保存二维码到相册</string>
+    <string name="login_saving_qr">保存中…</string>
+    <string name="login_save_qr_success">图片已保存到相册</string>
+    <string name="login_save_qr_failed">保存失败</string>
+    <string name="login_open_app_not_installed">未安装网易云音乐</string>
+    <string name="login_cancel_qr">取消扫码登录</string>
+    <string name="login_qr_loading">正在获取二维码…</string>
+    <string name="login_qr_expired">二维码已过期</string>
+    <string name="login_qr_tap_refresh">点击刷新</string>
+    <string name="login_qr_tap_retry">点击重试</string>
+    <string name="login_qr_load_failed">二维码加载失败</string>
+    <string name="login_qr_scanned">已扫描，请在手机上确认</string>
+    <string name="login_qr_success">登录成功</string>
+    <string name="login_qr_success_as">已登录：%1$s</string>
+
+    <string name="login_phone_description">手机号登录暂未开放。</string>
+    <string name="login_cookie_description">Cookie 登录暂未开放。</string>
+
     <!-- home page -->
     <string name="nav_home">主页</string>
     <string name="nav_home_note_one_section">人们总会习惯性地高估自己的自控力</string>
@@ -73,7 +100,7 @@
     <string name="nav_search">搜索</string>
     <string name="nav_search_recent">最近搜索</string>
     <string name="nav_search_clean">清除</string>
-    <string name="nav_search_no_find_query">没有找到与“ %1$d ”相关的结果</string>
+    <string name="nav_search_no_find_query">没有找到与“%1$s”相关的结果</string>
     <string name="nav_search_no_find_keyword">换个关键词试试</string>
     <string name="nav_search_find_count_results">找到 %1$d 条结果</string>
 
@@ -126,6 +153,20 @@
     <!-- online playlist page -->
     <string name="online_playlist_count">精选推荐 · %1$d 个歌单</string>
     <string name="online_playlist_meta">%1$d 首 · %2$s 次播放</string>
+
+    <!-- artist details page -->
+    <string name="artist_details_stats">%1$d 首歌曲 · %2$d 张专辑</string>
+    <string name="artist_details_popular">热门歌曲</string>
+    <string name="artist_details_albums">专辑</string>
+    <string name="artist_details_all_songs">全部歌曲</string>
+    <string name="artist_details_latest_release">最新发行</string>
+    <string name="artist_details_latest_date">2026年12月10日</string>
+    <string name="artist_details_latest_title">%1$s</string>
+    <string name="artist_details_single_count">%1$d 首歌曲</string>
+    <string name="artist_details_share">分享</string>
+    <string name="artist_details_info">信息</string>
+    <string name="artist_details_play">播放</string>
+    <string name="artist_details_favorite">收藏</string>
 
     <!-- about page -->
     <string name="nav_about">关于</string>

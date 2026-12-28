@@ -100,6 +100,8 @@ fun NekoCollapsingTopBarTitle(
     headerHeight: Dp,
     modifier: Modifier = Modifier,
     onBackClick: (() -> Unit)? = null,
+    onRightClick: (() -> Unit)? = null,
+    onRightIcon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
     trailingIcon: ImageVector? = null,
     trailingContentDescription: String? = null,
     onTrailingClick: (() -> Unit)? = null,
@@ -113,7 +115,7 @@ fun NekoCollapsingTopBarTitle(
         contentAlignment = Alignment.Center,
     ) {
 
-        if (onBackClick != null) {
+        if (onBackClick != null || onRightClick != null) {
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
@@ -123,10 +125,10 @@ fun NekoCollapsingTopBarTitle(
             ) {
                 NekoGlassRoundButton(
                     backdrop = backButtonBackdrop,
-                    onClick = onBackClick,
+                    onClick = onBackClick ?: onRightClick ?: {},
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        imageVector = onRightIcon,
                         contentDescription = "返回",
                         modifier = Modifier.size(24.dp),
                     )
