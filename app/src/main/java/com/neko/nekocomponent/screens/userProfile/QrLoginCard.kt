@@ -19,8 +19,10 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -30,13 +32,17 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCard
 import com.neko.nekocomponent.ui.designsystem.components.NekoPillButton
+import com.neko.nekocomponent.ui.theme.NekoComponentTheme
+import com.neko.nekocomponent.util.QrCodeGenerator
 import dev.shreyaspatil.capturable.capturable
 import dev.shreyaspatil.capturable.controller.CaptureController
+import dev.shreyaspatil.capturable.controller.rememberCaptureController
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -91,7 +97,6 @@ internal fun QrLoginCard(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                // capturable 只包二维码本身，遮罩/提示放外层，避免保存到相册时被截进去。
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -242,6 +247,44 @@ private fun QrStatusOverlay(
                     textAlign = TextAlign.Center,
                 )
             }
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun QrLoginCardPreview() {
+    NekoComponentTheme(dynamicColor = false) {
+        Surface(color = NekoDesign.colors.background) {
+            QrLoginCard(
+                qrState = QrLoginUiState.Idle,
+                captureController = rememberCaptureController(),
+                isSaving = false,
+                onSaveQrClick = {},
+                onRefreshQrClick = {},
+                onOpenAppClick = {},
+                onCancelQrClick = {},
+            )
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun QrLoginCardReadyPreview() {
+    NekoComponentTheme(dynamicColor = false) {
+        Surface(color = NekoDesign.colors.background) {
+            val loginUrl = "https://music.163.com/login?codekey=preview"
+            val bitmap = remember { QrCodeGenerator.generate(loginUrl) }
+            QrLoginCard(
+                qrState = QrLoginUiState.Ready(loginUrl, bitmap),
+                captureController = rememberCaptureController(),
+                isSaving = false,
+                onSaveQrClick = {},
+                onRefreshQrClick = {},
+                onOpenAppClick = {},
+                onCancelQrClick = {},
+            )
         }
     }
 }
