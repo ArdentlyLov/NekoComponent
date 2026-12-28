@@ -63,6 +63,8 @@ class NeteaseSource(
 
     suspend fun fetchUserProfile(): UserProfile? = api.fetchUserProfile()
 
+    fun restoreUser(): UserProfile? = api.restoreUser()
+
     companion object {
         fun create(context: Context): NeteaseSource {
             val authManager = NeteaseAuthManager(context)

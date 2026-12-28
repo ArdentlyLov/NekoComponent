@@ -4,6 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,11 +29,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.data.model.MusicSourceId
+import com.neko.nekocomponent.data.model.UserProfile
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTitleLayout
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingTopBarTitle
+import com.neko.nekocomponent.ui.designsystem.components.NekoProfileCard
 import com.neko.nekocomponent.ui.designsystem.components.NekoProgressiveHazeTopBar
+import com.neko.nekocomponent.ui.designsystem.components.NekoSectionCard
 import com.neko.nekocomponent.ui.designsystem.scroll.rememberOverscroll
 import com.neko.nekocomponent.ui.designsystem.scroll.trackOverscrollTouch
 import com.neko.nekocomponent.ui.glass.nekoGlassSource
@@ -49,6 +54,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun UserProfileScreen(
     modifier: Modifier = Modifier,
+    previewUserProfile: UserProfile? = null,
     onBackClick: () -> Unit = {},
     onUserProfileClick: () -> Unit = {},
     onOpenAppClick: () -> Unit = {},
@@ -76,6 +82,8 @@ internal fun UserProfileScreen(
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
 
+    val userProfileInfo = previewUserProfile ?: stateHolder.currentUser
+
     LaunchedEffect(stateHolder) {
         stateHolder.uiEvents.collect { event ->
             when (event) {
@@ -89,13 +97,13 @@ internal fun UserProfileScreen(
     }
 
     LaunchedEffect(Unit) {
+        stateHolder.restoreSession()
         stateHolder.startQrSessionIfNeeded()
     }
 
     LaunchedEffect(stateHolder.qrSessionId, stateHolder.selectedMethod) {
         stateHolder.runQrSession()
     }
-
 
     NekoCollapsingTitleLayout(
         listState = listState,
@@ -127,30 +135,44 @@ internal fun UserProfileScreen(
                         text = stringResource(R.string.nav_login),
                         progress = titleProgress,
                     )
-                    LoginMethodSection(
-                        selectedMethod = stateHolder.selectedMethod,
-                        onMethodSelected = stateHolder::selectMethod,
-                        qrState = stateHolder.qrState,
-                        isSavingQr = stateHolder.isSavingQr,
-                        captureController = captureController,
-                        onSaveQrClick = {
-                            onSaveQrClick()
-                            coroutineScope.launch {
-                                stateHolder.saveQr {
-                                    captureController.captureAsync().await().asAndroidBitmap()
+                    if (userProfileInfo == null) {
+                        LoginMethodSection(
+                            selectedMethod = stateHolder.selectedMethod,
+                            onMethodSelected = stateHolder::selectMethod,
+                            qrState = stateHolder.qrState,
+                            isSavingQr = stateHolder.isSavingQr,
+                            captureController = captureController,
+                            onSaveQrClick = {
+                                onSaveQrClick()
+                                coroutineScope.launch {
+                                    stateHolder.saveQr {
+                                        captureController.captureAsync().await().asAndroidBitmap()
+                                    }
                                 }
-                            }
-                        },
-                        onRefreshQrClick = stateHolder::startQrSession,
-                        onOpenAppClick = {
-                            onOpenAppClick()
-                            stateHolder.openNeteaseCloudMusic()
-                        },
-                        onCancelQrClick = {
-                            onCancelQrClick()
-                            stateHolder.cancelQrSession()
-                        },
-                    )
+                            },
+                            onRefreshQrClick = stateHolder::startQrSession,
+                            onOpenAppClick = {
+                                onOpenAppClick()
+                                stateHolder.openNeteaseCloudMusic()
+                            },
+                            onCancelQrClick = {
+                                onCancelQrClick()
+                                stateHolder.cancelQrSession()
+                            },
+                        )
+                    } else {
+                        LoggedInSection(
+                            userProfileInfo = userProfileInfo
+                        )
+
+                        NekoSectionCard(title = "听歌总结", contentPadding = PaddingValues(spacing.cardInset)) {
+                            NekoProfileCard(
+                                userName = userProfileInfo.nickname,
+                                subTitleName = stringResource(R.string.setting_account_standard),
+                                userImg = userProfileInfo.avatarUrl
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -186,6 +208,23 @@ private fun UserProfileScreenPreview() {
     NekoComponentTheme(dynamicColor = false) {
         Surface(color = NekoDesign.colors.background) {
             UserProfileScreen()
+        }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun UserProfileScreenLoggedInPreview() {
+    NekoComponentTheme(dynamicColor = false) {
+        Surface(color = NekoDesign.colors.background) {
+            UserProfileScreen(
+                previewUserProfile = UserProfile(
+                    id = "13456789",
+                    source = MusicSourceId.NETEASE,
+                    nickname = "Miskia",
+                    bio = "我将溺死在你的心中",
+                )
+            )
         }
     }
 }

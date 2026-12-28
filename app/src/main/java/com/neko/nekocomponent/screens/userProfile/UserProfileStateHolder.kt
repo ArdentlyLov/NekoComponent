@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.data.model.UserProfile
 import com.neko.nekocomponent.data.source.netease.NeteaseSource
 import com.neko.nekocomponent.data.source.netease.QrLoginState
 import com.neko.nekocomponent.util.QrCodeGenerator
@@ -66,8 +67,17 @@ internal class UserProfileStateHolder(
     var qrSessionId by mutableIntStateOf(0)
         private set
 
+    var currentUser by mutableStateOf<UserProfile?>(null)
+        private set
+
     private val _uiEvents = Channel<UserProfileUiEvent>(Channel.BUFFERED)
     val uiEvents: Flow<UserProfileUiEvent> = _uiEvents.receiveAsFlow()
+
+    fun restoreSession() {
+        if (currentUser == null) {
+            currentUser = neteaseSource.restoreUser()
+        }
+    }
 
     fun selectMethod(method: LoginMethod) {
         if (selectedMethod == method) return
@@ -80,6 +90,7 @@ internal class UserProfileStateHolder(
     }
 
     fun startQrSessionIfNeeded() {
+        if (currentUser != null) return
         if (selectedMethod == LoginMethod.QR && qrState is QrLoginUiState.Idle) {
             startQrSession()
         }
@@ -165,6 +176,7 @@ internal class UserProfileStateHolder(
                         null
                     }
                     if (sessionId == qrSessionId) {
+                        currentUser = user
                         qrState = QrLoginUiState.Success(user?.nickname.orEmpty())
                         neteaseSource.clearPendingQrLogin()
                         _uiEvents.send(UserProfileUiEvent.ShowMessage(R.string.login_qr_success))
@@ -211,12 +223,15 @@ internal fun rememberUserProfileStateHolder(): UserProfileStateHolder {
         val appContext = context.applicationContext ?: context
         UserProfileStateHolder(
             neteaseSource = NeteaseSource.create(appContext),
+
             qrCodeSaver = QrCodeSaver { bitmap ->
                 saveBitmapToGallery(bitmap, appContext)
             },
+
             externalAppLauncher = ExternalAppLauncher {
                 launchNeteaseCloudMusic(appContext)
             },
+
             qrCodeGenerator = { content -> QrCodeGenerator.generate(content) },
         )
     }
