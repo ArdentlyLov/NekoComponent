@@ -6,13 +6,21 @@ junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.11.0"
 activityCompose = "1.13.0"
-kotlin = "2.2.10"
-composeBom = "2025.12.00"
+kotlin = "2.3.21"
+composeBom = "2026.02.00"
 okhttp = "4.12.0"
 coroutines = "1.10.2"
 zxing = "3.5.4"
+coil = "3.3.0"
+mochi = "0.8.5"
+desugarJdk = "2.1.5"
 
 [libraries]
+mochi-compose = { module = "io.github.feice11:mochi-compose", version.ref = "mochi" }
+mochi-material3 = { module = "io.github.feice11:mochi-material3", version.ref = "mochi" }
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdk" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

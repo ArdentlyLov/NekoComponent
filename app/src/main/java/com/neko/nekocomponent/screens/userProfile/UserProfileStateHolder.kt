@@ -67,6 +67,9 @@ internal class UserProfileStateHolder(
     var qrSessionId by mutableIntStateOf(0)
         private set
 
+    var isLoggingOut by mutableStateOf(false)
+        private set
+
     var currentUser by mutableStateOf<UserProfile?>(null)
         private set
 
@@ -76,6 +79,25 @@ internal class UserProfileStateHolder(
     fun restoreSession() {
         if (currentUser == null) {
             currentUser = neteaseSource.restoreUser()
+        }
+    }
+
+    suspend fun logout() {
+        if (isLoggingOut) return
+        isLoggingOut = true
+        try {
+            // Invalidate active QR polling before clearing the persisted session.
+            cancelQrSession()
+            withContext(Dispatchers.IO) { neteaseSource.logout() }
+            currentUser = null
+            selectedMethod = LoginMethod.QR
+            startQrSessionIfNeeded()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            _uiEvents.send(UserProfileUiEvent.ShowMessage(R.string.profile_logout_failed))
+        } finally {
+            isLoggingOut = false
         }
     }
 
