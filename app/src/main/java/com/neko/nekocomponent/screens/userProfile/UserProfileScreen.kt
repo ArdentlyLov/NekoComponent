@@ -17,19 +17,25 @@ import androidx.compose.runtime.ExperimentalComposeApi
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.neko.nekocomponent.R
+import com.neko.nekocomponent.BuildConfig
 import com.neko.nekocomponent.data.model.MusicSourceId
+import com.neko.nekocomponent.data.model.Song
 import com.neko.nekocomponent.data.model.UserProfile
 import com.neko.nekocomponent.ui.designsystem.NekoDesign
 import com.neko.nekocomponent.ui.designsystem.components.NekoCollapsingLargeTitle
@@ -60,6 +66,12 @@ internal fun UserProfileScreen(
     onOpenAppClick: () -> Unit = {},
     onSaveQrClick: () -> Unit = {},
     onCancelQrClick: () -> Unit = {},
+    collectionCovers: List<String> = emptyList(),
+    collectionSongCount: Int? = null,
+    onCollectionClick: (() -> Unit)? = null,
+    listeningSummary: ListeningSummary? = null,
+    onSongClick: ((Song) -> Unit)? = null,
+    onArtistClick: ((ListeningArtist) -> Unit)? = null,
 ) {
     val spacing = NekoDesign.spacing
     val colors = NekoDesign.colors
@@ -83,6 +95,19 @@ internal fun UserProfileScreen(
     val context = LocalContext.current
 
     val userProfileInfo = previewUserProfile ?: stateHolder.currentUser
+    var selectedDebugPage by rememberSaveable { mutableStateOf<ProfileDebugPage?>(null) }
+    val debugPage = selectedDebugPage.takeIf { BuildConfig.DEBUG }
+    val isDebugPreview = debugPage != null
+    val isInspection = LocalInspectionMode.current
+    val showingLoggedIn = when (debugPage) {
+        ProfileDebugPage.LOGGED_IN -> true
+        ProfileDebugPage.QR -> false
+        null -> userProfileInfo != null
+    }
+    val showDebugPage: (ProfileDebugPage?) -> Unit = { page ->
+        selectedDebugPage = page
+        coroutineScope.launch { listState.scrollToItem(0) }
+    }
 
     LaunchedEffect(stateHolder) {
         stateHolder.uiEvents.collect { event ->
@@ -96,13 +121,17 @@ internal fun UserProfileScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
-        stateHolder.restoreSession()
-        stateHolder.startQrSessionIfNeeded()
+    LaunchedEffect(isDebugPreview, isInspection) {
+        if (isDebugPreview || isInspection) {
+            stateHolder.cancelQrSession()
+        } else {
+            stateHolder.restoreSession()
+            stateHolder.startQrSessionIfNeeded()
+        }
     }
 
-    LaunchedEffect(stateHolder.qrSessionId, stateHolder.selectedMethod) {
-        stateHolder.runQrSession()
+    LaunchedEffect(stateHolder.qrSessionId, stateHolder.selectedMethod, isDebugPreview, isInspection) {
+        if (!isDebugPreview && !isInspection) stateHolder.runQrSession()
     }
 
     NekoCollapsingTitleLayout(
@@ -135,7 +164,26 @@ internal fun UserProfileScreen(
                         text = stringResource(R.string.nav_login),
                         progress = titleProgress,
                     )
-                    if (userProfileInfo == null) {
+                    if (BuildConfig.DEBUG) {
+                        UserProfileDebugSwitcher(
+                            showingLoggedIn = showingLoggedIn,
+                            isPreview = isDebugPreview,
+                            onToggle = {
+                                showDebugPage(
+                                    if (showingLoggedIn) ProfileDebugPage.QR
+                                    else ProfileDebugPage.LOGGED_IN,
+                                )
+                            },
+                            onExitPreview = { showDebugPage(null) },
+                        )
+                    }
+                    if (debugPage != null) {
+                        UserProfileDebugContent(
+                            page = debugPage,
+                            onShowQr = { showDebugPage(ProfileDebugPage.QR) },
+                            onExitPreview = { showDebugPage(null) },
+                        )
+                    } else if (userProfileInfo == null) {
                         LoginMethodSection(
                             selectedMethod = stateHolder.selectedMethod,
                             onMethodSelected = stateHolder::selectMethod,
@@ -162,16 +210,21 @@ internal fun UserProfileScreen(
                         )
                     } else {
                         LoggedInSection(
-                            userProfileInfo = userProfileInfo
+                            userProfileInfo = userProfileInfo,
+                            collectionCovers = collectionCovers,
+                            collectionSongCount = collectionSongCount,
+                            onCollectionClick = onCollectionClick,
+                            listeningSummary = listeningSummary,
+                            onSongClick = onSongClick,
+                            onArtistClick = onArtistClick,
+                            onLogoutClick = {
+                                coroutineScope.launch {
+                                    stateHolder.logout()
+                                    listState.scrollToItem(0)
+                                }
+                            },
+                            isLoggingOut = stateHolder.isLoggingOut,
                         )
-
-                        NekoSectionCard(title = "听歌总结", contentPadding = PaddingValues(spacing.cardInset)) {
-                            NekoProfileCard(
-                                userName = userProfileInfo.nickname,
-                                subTitleName = stringResource(R.string.setting_account_standard),
-                                userImg = userProfileInfo.avatarUrl
-                            )
-                        }
                     }
                 }
             }
@@ -223,7 +276,10 @@ private fun UserProfileScreenLoggedInPreview() {
                     source = MusicSourceId.NETEASE,
                     nickname = "Miskia",
                     bio = "我将溺死在你的心中",
-                )
+                ),
+                collectionSongCount = 367,
+                onCollectionClick = {},
+                listeningSummary = previewListeningSummary(),
             )
         }
     }

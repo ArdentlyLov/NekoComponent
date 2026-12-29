@@ -191,4 +191,48 @@
     <string name="track_menu_play_next">下一首播放</string>
     <string name="track_menu_add_to_playlist">添加到歌单</string>
     <string name="track_menu_remove_from_playlist">从歌单移除</string>
+    <!-- Profile collection overview -->
+    <string name="profile_listening_summary">听歌总结</string>
+    <string name="profile_collection_title">全部收藏歌曲</string>
+    <string name="profile_collection_count">%1$d 首歌曲</string>
+    <string name="profile_collection_view_all">查看全部</string>
+    <string name="profile_collection_pending">收藏数据待同步</string>
+    <string name="profile_collection_pending_hint">同步后展示你的收藏歌曲</string>
+    <string name="profile_collection_empty">暂无收藏歌曲</string>
+    <string name="profile_collection_empty_hint">收藏喜欢的歌，留住每次心动</string>
+
+    <!-- Listening calendar, rankings and account actions -->
+    <string name="profile_user_id">用户 ID：%1$s</string>
+    <string name="profile_calendar_title">听歌日历</string>
+    <string name="profile_period_day">日</string>
+    <string name="profile_period_week">周</string>
+    <string name="profile_period_month">月</string>
+    <string name="profile_period_year">年</string>
+    <string name="profile_period_previous">上一周期</string>
+    <string name="profile_period_next">下一周期</string>
+    <string name="profile_listening_minutes">%1$d 分钟</string>
+    <string name="profile_listening_duration">听歌时长</string>
+    <string name="profile_statistics_pending">听歌数据待同步</string>
+    <string name="profile_statistics_pending_hint">同步后展示你的听歌记录</string>
+    <string name="profile_statistics_empty">多听几首歌，慢慢留下你的音乐偏好</string>
+    <string name="profile_calendar_total">本周期累计 · 按住柱形查看详情</string>
+    <string name="profile_calendar_empty">这个周期还没有听歌记录</string>
+    <string name="profile_calendar_active_days">已听 %1$d 天</string>
+    <string name="profile_repeated_songs">那些反复听的歌</string>
+    <string name="profile_other_songs">其他收听歌曲</string>
+    <string name="profile_frequent_artists">常听的歌手</string>
+    <string name="profile_play_count">%1$d 次</string>
+    <string name="profile_artist_song_count">听过 %1$d 首</string>
+    <string name="profile_logout">退出登录</string>
+    <string name="profile_logging_out">正在退出…</string>
+    <string name="profile_logout_failed">退出登录失败，请重试</string>
+
+    <!-- Debug-only account page switcher -->
+    <string name="profile_debug_switch_hint">开发调试 · 切换账号页面布局</string>
+    <string name="profile_debug_preview_hint">开发预览 · 当前展示示例数据</string>
+    <string name="profile_debug_show_qr">切换到扫码页面</string>
+    <string name="profile_debug_show_logged_in">切换到已登录页面</string>
+    <string name="profile_debug_exit_preview">返回真实账号页面</string>
+    <string name="profile_debug_sample_bio">用于调试页面的示例账号</string>
+    <string name="profile_debug_qr_hint">当前为预览二维码，扫码不会登录。需要登录时，请返回真实账号页面。</string>
 </resources>

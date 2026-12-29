@@ -178,4 +178,48 @@
     <string name="login_phone_description">Phone number login is not available yet.</string>
     <string name="login_cookie_description">Cookie login is not available yet.</string>
 
+    <!-- Profile collection overview -->
+    <string name="profile_listening_summary">Listening summary</string>
+    <string name="profile_collection_title">All saved songs</string>
+    <string name="profile_collection_count">%1$d songs</string>
+    <string name="profile_collection_view_all">View all</string>
+    <string name="profile_collection_pending">Collection not synced</string>
+    <string name="profile_collection_pending_hint">Your saved songs will appear after syncing</string>
+    <string name="profile_collection_empty">No saved songs yet</string>
+    <string name="profile_collection_empty_hint">Save a song to start your collection</string>
+
+    <!-- Listening calendar, rankings and account actions -->
+    <string name="profile_user_id">User ID: %1$s</string>
+    <string name="profile_calendar_title">Listening calendar</string>
+    <string name="profile_period_day">Day</string>
+    <string name="profile_period_week">Week</string>
+    <string name="profile_period_month">Month</string>
+    <string name="profile_period_year">Year</string>
+    <string name="profile_period_previous">Previous period</string>
+    <string name="profile_period_next">Next period</string>
+    <string name="profile_listening_minutes">%1$d min</string>
+    <string name="profile_listening_duration">Listening time</string>
+    <string name="profile_statistics_pending">Statistics not synced</string>
+    <string name="profile_statistics_pending_hint">Your listening history will appear after syncing</string>
+    <string name="profile_statistics_empty">Your favorites will take shape as you listen</string>
+    <string name="profile_calendar_total">Total for this period · Hold a bar to see details</string>
+    <string name="profile_calendar_empty">No listening history for this period</string>
+    <string name="profile_calendar_active_days">Listened on %1$d days</string>
+    <string name="profile_repeated_songs">On repeat</string>
+    <string name="profile_other_songs">Other songs you listen to</string>
+    <string name="profile_frequent_artists">Frequent artists</string>
+    <string name="profile_play_count">%1$d plays</string>
+    <string name="profile_artist_song_count">%1$d songs listened to</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_logging_out">Logging out…</string>
+    <string name="profile_logout_failed">Could not log out. Please try again.</string>
+
+    <!-- Debug-only account page switcher -->
+    <string name="profile_debug_switch_hint">Developer tools · Switch account page layouts</string>
+    <string name="profile_debug_preview_hint">Developer preview · Sample data</string>
+    <string name="profile_debug_show_qr">Show QR login page</string>
+    <string name="profile_debug_show_logged_in">Show logged-in page</string>
+    <string name="profile_debug_exit_preview">Return to real account</string>
+    <string name="profile_debug_sample_bio">Sample account for previewing this page</string>
+    <string name="profile_debug_qr_hint">Sample QR code for layout preview. It cannot log in. Return to the real account page to sign in.</string>
 </resources>
